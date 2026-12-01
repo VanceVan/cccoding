@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  @page { size: letter portrait; margin: 0.62in 0.8in; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
+         font-size: 10.2pt; margin: 0; color: #000; }
+  .hdr { line-height: 1.2; font-size: 10pt; }
+  .rule { border-bottom: 0.75pt solid #999; margin: 5pt 0 7pt; }
+  h1 { font-size: 11.6pt; margin: 0 0 6pt; }
+  h2 { font-size: 10.4pt; margin: 8pt 0 3pt; }
+  p { text-align: left; margin: 0 0 4.5pt; line-height: 1.25; }
+  table.s { width: 100%; border-collapse: collapse; font-size: 7.9pt; margin: 4pt 0 6pt; }
+  table.s th, table.s td { border: 0.6pt solid #1a1a1a; padding: 2pt 3.8pt;
+       vertical-align: top; line-height: 1.18; }
+  table.s th { background: #e8e8e8; text-align: left; }
+  table.s td.k { font-weight: bold; }
+</style>
+
+<div class="hdr">
+  <b>Vance Vanvolkenburgh</b><br>
+  655.662 — Introduction to Healthcare Systems Engineering<br>
+  Module 11 | M11A3: Becoming a Systems Citizen
+</div>
+<div class="rule"></div>
+
+<h1>Becoming a Systems Citizen</h1>
+<p>Senge frames systems citizenship as four things held together: <strong>seeing systems, talking across boundaries, the system seeing itself, and living as if we are the system</strong>. Looking back across this course, each of the four corresponds to a point where something I believed about engineering turned out to be too small. What follows is the honest version of that, organized around his four elements and grounded in the remote patient monitoring system I carried from Module 1 to Module 11.</p>
+<h2>Seeing systems: the boundary is a decision, not a discovery</h2>
+<p>I began the course believing that a system had edges and my job was to find them. The context diagram in Module 1 was the first correction. Deciding that the dialysis cycler sits <strong>outside</strong> the boundary, that the electronic health record sits outside it, and that clinical decision authority stays with the nephrologist were not observations about where the system ended. They were choices, and every later artifact inherited them. The trade study in Module 4 could only be framed because the gateway had been placed inside; the interface requirements in Module 7 existed because three things had been placed outside.</p>
+<p>Kossiakoff’s lifecycle gave that a shape. Needs become requirements, requirements become functions, functions become physical elements, and each step is traceable to the one before it. What I did not expect was how unforgiving the chain is. When the Module 7 feedback told me my requirements packed several obligations into a single statement, the cost was not stylistic. A requirement with four obligations cannot be verified, which means it cannot appear honestly in a verification matrix, which means the trace breaks three modules later. <strong>Seeing the system meant seeing that a sentence written badly in Module 7 becomes an untestable claim in Module 8.</strong></p>
+<h2>Talking across boundaries: the failure that lived between three languages</h2>
+<p>The sharpest lesson came from Module 6. The scenario I worked through had a cluster of silent-device events, with a carrier reporting no outage, a firmware team reporting no faults, and nursing reporting no patient complaints. Every statement was true. The failure lived in the space between three vocabularies, where no single language reached, and what resolved it was not a better instrument but a shared evidence log and a patient seated in the review.</p>
+<p>I had treated communication as a soft topic layered on top of the engineering. It is not. It is a <strong>failure mode</strong>. By Module 9 I could name it: becoming bicultural, in Senge’s terms, is the discipline that lets a requirement like a thirty decibel noise limit read simultaneously as a measurable specification to a manufacturer and as a bedroom a patient has to sleep in. Working on the team project made that concrete rather than theoretical. Six people, a functional architecture split across two levels, and a decomposition I produced that had to nest exactly inside someone else’s diagram. Reusing his control allocation rules unchanged was not politeness; it was the only way the two artifacts could be read as one system.</p>
+<h2>The system seeing itself: designing for the failure that reports nothing</h2>
+<p>Senge’s third element asks whether a system can perceive its own condition. I did not understand how practical that was until the test approach in Module 8. The decisive step in the exceptional-path scenario was not detecting a bad reading. It was detecting the <strong>absence</strong> of readings — an alert raised because data that should have arrived did not.</p>
+<p>Nothing in the original failure did that. Every component reported healthy, because every component was healthy. A system that can only report faults it experiences is blind to the failures it most needs to catch, and in a monitoring system that blindness is clinical, not technical: silence from a patient reads identically to stability. Designing the feedback loop that lets the system notice its own silence is, I think, the most useful single idea I take out of this course.</p>
+<h2>Living as if we are the system</h2>
+<p>The fourth element is the one I resisted longest, because it sounds like a slogan. What made it real was noticing where my decisions actually land. An alert threshold is not a parameter; it is a nurse’s queue at two in the morning and a patient who either is or is not contacted. A twenty-four hour battery is not a specification; it exists because somebody switched off a power strip before bed and the system went blind. A producibility decision about a radio module is a decision about whether the fleet survives a carrier shutting down a network in four years.</p>
+<p>The engineer is not outside the system looking in. I am one of its components, and so are the contract manufacturer, the carrier, the payer and the patient — which is exactly what made the acknowledged system-of-systems framing from Module 2 matter more than it first appeared. I cannot direct most of those parties. I can only design interfaces, agreements and feedback that let us act coherently without a single authority, which is a reasonable working definition of citizenship.</p>
+<h2>Where this leaves me</h2>
+<p>I came in expecting to learn a process and I did: Kossiakoff’s lifecycle, trade studies with weights that come from pairwise comparison rather than opinion, risk expressed as likelihood against consequence, verification separated from validation. That framework is genuinely useful and I will use it. But the thing I will carry further is smaller and harder. <strong>Most of the failures I studied this semester were not component failures.</strong> They were boundaries drawn in the wrong place, requirements that could not be tested, languages that did not meet, and systems that could not perceive their own gaps. None of those are visible from inside a single discipline, which is why systems citizenship is a practice rather than a credential — and why I expect to be worse at it than I think I am, for some time yet.</p>

@@ -89,8 +89,13 @@ so every output format renders from the same source and cannot drift.
 - **LibreOffice is broken** — `soffice` fails to convert even a plain text file.
   Do not use it, and do not use the docx skill's `soffice.py` verification path.
 - **Render PDFs with headless Chromium**:
-  `/opt/pw-browsers/chromium-1194/chrome-linux/chrome --headless --disable-gpu
-  --no-sandbox --print-to-pdf=OUT.pdf --no-pdf-header-footer file://IN.html`
+  `$CHROME --headless --disable-gpu --no-sandbox --print-to-pdf=OUT.pdf
+  --no-pdf-header-footer file://IN.html`
+
+  **The chromium path moves between containers.** It was `chromium-1194/chrome-linux/`
+  and is now `chromium-1243/chrome-linux64/`. Never hard-code it; resolve it first with
+  `find /opt/pw-browsers -maxdepth 3 -name chrome -type f | head -1`, or fall back to
+  `/usr/bin/google-chrome`.
 - `poppler-utils`, `pypdf`, `defusedxml` are installed (`apt-get update` first if
   reinstalling poppler — the cached index 404s).
 - Export a diagram PNG from the **verified PDF page** via

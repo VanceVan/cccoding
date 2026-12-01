@@ -1,0 +1,57 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  @page { size: letter portrait; margin: 0.62in 0.8in; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
+         font-size: 10.2pt; margin: 0; color: #000; }
+  .hdr { line-height: 1.2; font-size: 10pt; }
+  .rule { border-bottom: 0.75pt solid #999; margin: 5pt 0 7pt; }
+  h1 { font-size: 11.6pt; margin: 0 0 6pt; }
+  h2 { font-size: 10.4pt; margin: 8pt 0 3pt; }
+  p { text-align: left; margin: 0 0 4.5pt; line-height: 1.25; }
+  table.s { width: 100%; border-collapse: collapse; font-size: 7.9pt; margin: 4pt 0 6pt; }
+  table.s th, table.s td { border: 0.6pt solid #1a1a1a; padding: 2pt 3.8pt;
+       vertical-align: top; line-height: 1.18; }
+  table.s th { background: #e8e8e8; text-align: left; }
+  table.s td.k { font-weight: bold; }
+</style>
+
+<div class="hdr">
+  <b>Vance Vanvolkenburgh</b><br>
+  655.662 — Introduction to Healthcare Systems Engineering<br>
+  Module 11 | M11A2: Problem Set 19.2
+</div>
+<div class="rule"></div>
+
+<h1>Problem 19.2 — Why Interface Problems Resist Diagnosis, and What Contains Them</h1>
+<p>Problem 19.2 asks why interface problems are particularly hard to find and fix, and what can be done to limit their effect. For PD-RPM the answer begins with a structural fact: the system has seventeen interfaces and <strong>three of them cross the system boundary</strong>, to the cycler manufacturer, the carrier and the health system. An interface fault is therefore often a fault that no single party can see all of.</p>
+<h2>Part 1 — Six reasons interface faults resist diagnosis</h2>
+<table class="s">
+  <colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+  <tr><th>Reason</th><th>How it shows up in a remote care system</th></tr>
+  <tr><td class="k">The fault lives between owners</td><td>Each party holds half the evidence and neither half contains the failure. The Module 6 review found exactly this: the carrier reported no outage, firmware reported no faults, nursing reported no complaints. All three were telling the truth.</td></tr>
+<tr><td class="k">Both sides can be individually correct</td><td>Conformance is judged against each party’s own reading of the interface definition. When the definition is ambiguous, two conforming implementations still do not interoperate, and no amount of testing either side alone will reveal it.</td></tr>
+<tr><td class="k">Failures are intermittent and conditional</td><td>Interface faults depend on timing, load, signal strength and environment. A gateway that works on the bench fails in a basement at 21:00 on a Sunday. Anything that cannot be reproduced on demand cannot be bisected.</td></tr>
+<tr><td class="k">Observability is thinnest exactly at boundaries</td><td>Each party’s logs stop at its own edge, with its own clock and its own identifiers. Nobody holds a single timeline of one transaction crossing three organizations.</td></tr>
+<tr><td class="k">The far side changes without notice</td><td>An external counterparty can revise its side unilaterally. A cycler firmware update that alters the record schema, or an EHR upgrade that changes acknowledgment semantics, breaks a verified interface while every unit still passes its own tests.</td></tr>
+<tr><td class="k">Diagnosis crosses incentives, not just systems</td><td>Once more than one organization is involved, each party’s first task is to establish that the fault is not theirs. Defensive routines are predictable and they consume the time in which the fault could have been found.</td></tr>
+  </table>
+<p>The compounding effect matters more than any single reason. A fault that is intermittent, invisible from either side alone, and owned by nobody will usually be <strong>closed as instrumentation noise</strong> rather than solved — which is how a real failure survives in the field.</p>
+<h2>Part 2 — Measures that minimize the impact</h2>
+<table class="s">
+  <colgroup><col style="width:26%"><col style="width:34%"><col style="width:40%"></colgroup>
+  <tr><th>Measure</th><th>What it does</th><th>Applied to PD-RPM</th></tr>
+  <tr><td class="k">Interface requirements that are individually testable</td><td>Removes the ambiguity that lets two conforming sides disagree.</td><td>IR-1 to IR-5 name the elements joined, the class of interface, what crosses it, and a numeric criterion, so conformance is a measurement rather than an opinion.</td></tr>
+<tr><td class="k">Controlled interface definitions with notification obligations</td><td>Makes unilateral change visible instead of silent.</td><td>An Interface Agreement with the cycler manufacturer, a carrier service agreement for the private APN, and an Interface Control Document with the health system, each versioned and each obliging notice of change.</td></tr>
+<tr><td class="k">N-squared analysis before integration</td><td>Forces completeness, so no interaction is left undefined and therefore untested.</td><td>Every one of the seventeen interfaces appears in the matrix with a named item crossing it, which is what makes an omission visible on paper rather than in the field.</td></tr>
+<tr><td class="k">Surrogates and early integration testing</td><td>Exercises an interface before the real counterparty is available, so faults surface while there is still schedule to absorb them.</td><td>A cycler simulator at stage S2 and the EHR vendor conformance sandbox at S7, both opened before the live counterparty is reachable.</td></tr>
+<tr><td class="k">Fault injection at the boundary</td><td>Converts an intermittent, conditional fault into a reproducible test.</td><td>Scenario B of the test approach removes mains power for eight hours on three consecutive nights and reconciles every buffered record, turning the Module 6 failure into a repeatable procedure.</td></tr>
+<tr><td class="k">Designed-in observability and a shared evidence log</td><td>Gives the parties one timeline instead of three, and removes ownership of the facts.</td><td>A correlation identifier carried end to end, reconciliation counts at the Edge Gateway, a diagnostic port on HG-1, and a shared timestamped log that all three parties write to.</td></tr>
+<tr><td class="k">Alerting on the absence of data</td><td>Detects the one failure class that produces no error anywhere.</td><td>A device-silent alert within two hours of a missed scheduled session, so the care team learns of a gap from the system rather than from the patient.</td></tr>
+<tr><td class="k">Graceful degradation and redundancy</td><td>Reduces the consequence of a fault while it is still undiagnosed.</td><td>IR-2 store-and-forward holds seventy-two hours of records and IR-5 provides twenty-four hours of ride-through, so an interface outage costs latency rather than data.</td></tr>
+<tr><td class="k">Configuration management of interface versions</td><td>Lets a failure be attributed to a change rather than re-debugged from scratch.</td><td>Interface definitions, firmware images and the installed-base register are all under control, so the question becomes which version changed, not what is wrong.</td></tr>
+  </table>
+<h2>Why this set and not more testing</h2>
+<p>The measures divide into three kinds, and a program that uses only one kind stays exposed. <strong>Specification measures</strong> — testable requirements, controlled definitions, the N-squared matrix — prevent the ambiguity that creates interface faults. <strong>Detection measures</strong> — surrogates, fault injection, shared observability, absence alerting — shorten the time between a fault occurring and being understood. <strong>Containment measures</strong> — buffering, ride-through, configuration control — limit what the fault costs while it is still open.</p>
+<p>More testing on either side alone buys very little here, because the defining property of these faults is that <strong>each side passes its own tests</strong>. What actually helps is making the space between the parties observable, and agreeing in advance who must tell whom when their side changes.</p>

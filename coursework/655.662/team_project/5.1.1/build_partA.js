@@ -119,9 +119,14 @@ C.blocks.forEach((b) => {
     body.push(new Paragraph({ spacing: { after: 200 },
       children: [new TextRun({ text: 'Contents', size: 32, bold: true, font: FONT, color: '1F3864' })] }));
     body.push(new TableOfContents('Contents', { hyperlinks: true, headingStyleRange: '1-2' }));
-    body.push(new Paragraph({ spacing: { before: 160 }, children: [new TextRun({
-      text: 'To populate: open in Word, right-click the table of contents and choose Update Field.',
-      size: 17, italics: true, font: FONT, color: '44474F' })] }));
+    body.push(new Paragraph({ spacing: { before: 160 },
+      indent: { left: convertInchesToTwip(0.18) },
+      shading: { type: ShadingType.CLEAR, fill: 'FDECEC' },
+      border: { left: { style: BorderStyle.SINGLE, size: 12, color: 'C0392B', space: 6 } },
+      children: [new TextRun({ text: 'BUILD NOTE — DELETE BEFORE SUBMISSION.  ',
+        size: 19, bold: true, font: FONT, color: 'C0392B' }),
+        new TextRun({ text: 'To populate the contents, right-click the table above and choose Update Field.',
+          size: 19, italics: true, font: FONT, color: '7A3B33' })] }));
     return;
   }
   if (kind === 'pb') { body.push(new Paragraph({ children: [new PageBreak()] })); return; }
@@ -172,9 +177,11 @@ C.blocks.forEach((b) => {
     body.push(new Paragraph({
       spacing: { before: 100, after: 180, line: 280 },
       indent: { left: convertInchesToTwip(0.18) },
-      shading: { type: ShadingType.CLEAR, fill: 'F0F2F6' },
-      border: { left: { style: BorderStyle.SINGLE, size: 12, color: '8A93A5', space: 6 } },
-      children: runs(v, { size: 19, italics: true, font: FONT, color: '44474F' }) }));
+      shading: { type: ShadingType.CLEAR, fill: 'FDECEC' },
+      border: { left: { style: BorderStyle.SINGLE, size: 12, color: 'C0392B', space: 6 } },
+      children: [new TextRun({ text: 'BUILD NOTE — DELETE BEFORE SUBMISSION.  ',
+        size: 19, bold: true, font: FONT, color: 'C0392B' }),
+        ...runs(v, { size: 19, italics: true, font: FONT, color: '7A3B33' })] }));
     return;
   }
   if (kind === 'tbl') {

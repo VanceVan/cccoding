@@ -23,8 +23,9 @@ const runs = (s, opt = {}) => {
   while ((m = re.exec(s)) !== null) {
     if (m.index > last) out.push(new TextRun({ text: s.slice(last, m.index), ...opt }));
     const t = m[0];
-    if (t.startsWith('**')) out.push(new TextRun({ text: t.slice(2, -2), bold: true, ...opt }));
-    else out.push(new TextRun({ text: t.slice(1, -1), italics: true, ...opt }));
+    // opt last would clobber these (a cell passes bold:false), so spread first
+    if (t.startsWith('**')) out.push(new TextRun({ ...opt, text: t.slice(2, -2), bold: true }));
+    else out.push(new TextRun({ ...opt, text: t.slice(1, -1), italics: true }));
     last = m.index + t.length;
   }
   if (last < s.length) out.push(new TextRun({ text: s.slice(last), ...opt }));

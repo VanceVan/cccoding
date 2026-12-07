@@ -1,0 +1,259 @@
+# Module 12 — Security and Closure
+
+Roadmap position: **(12)** of 13, the **first box in the Systems Coda** band, after
+(11) System Operational Support with ILS and Maintenance and before
+(13) System Frontiers and Thinking.
+
+> This module focuses on system security — physical, cyber, and information. The system
+> security discussion revolves around **remote healthcare and the vulnerabilities and
+> safeguard-strategies** (JHU/INCOSE). Also, final reflective thoughts around systems
+> frontiers regarding systems engineering and thinking.
+
+## Objectives
+
+| | |
+|---|---|
+| 12.1 | Define system security (JHU). |
+| 12.2 | Delineate system security systems engineering (JHU/INCOSE). |
+| 12.3 | Enumerate security systems (JHU/INCOSE). |
+| 12.4 | Identify remote care system security and vulnerabilities (JHU). |
+| 12.5 | Discuss system "Frontiers" for healthcare. |
+
+The Canvas objective list and the deck's list (slide 5) agree exactly this time — no
+numbering slip, unlike Module 11.
+
+## Readings
+
+- **Senge, ch. 17** — Frontiers.
+- **Flanigan, Seymour, Biemer & Kossiakoff, ch. 22.**
+- INCOSE SEH 5th ed., **§3.1.12**, plus a word search on **"security"** for overall impacts.
+
+> Canvas says these satisfy learning objectives 1–5, i.e. the whole module.
+
+## To-Do
+
+1. Review the instructional materials and readings.
+2. **Continue** working on the Team Assignment.
+3. Complete the **three written assignments** (due Day 7).
+
+> **No INCOSE quiz this module.** Quizzes ran #3–#10 across Modules 3–11; the Module 12
+> to-do list has three items and no quiz. Synchronous session moved to **Tuesdays, 6–7 pm
+> Eastern** (earlier modules listed a different day).
+
+---
+
+## Deck map — `655-662-IHSE-INCOSE-Module12-v3.0.2_EDITED.pdf`, 22 slides
+
+| Slides | Content |
+|---|---|
+| 1–2 | Title; the 13-box roadmap with **(12) Security and Closure** highlighted |
+| 3–6 | Agenda and objectives |
+| **7–12** | **JHU System Security** |
+| 13–17 | **INCOSE System Security Engineering** |
+| 18–20 | **5th Discipline — Frontiers** (Senge ch. 17) |
+| 21 | Take Aways |
+| 22 | Closing |
+
+---
+
+## JHU System Security (slides 7–12)
+
+### The remote-care security model
+
+Slides 7 and 10 carry the same three-ring diagram, which is the module's organizing
+picture and maps straight onto any remote monitoring system:
+
+| Ring | Name | What sits there |
+|---|---|---|
+| **Level 1** | sensor level | embedded sensors, wearable and implantable sensors, the patient bed |
+| **Level 2** | coordination level | local server, mobile handset |
+| **Level 3** | access level | medical professionals, central servers, the internet, medical staff |
+
+### Six security concerns (slide 7, drawn onto the signal chain on slide 8)
+
+1. **Interface Analysis** — drawn across the whole chain
+2. **Access to the System**
+3. **Physical Security** — drawn at the clinician end
+4. **Data Security** — drawn at *both* ends, in transit outward and inward
+5. **Operational Security**
+6. **Security Framework**
+
+> Slide 8 is worth copying as a diagramming pattern: the same device-to-gateway-to-server
+> -to-workstation chain used all course, with the six concerns labelled against the point
+> on the chain where each one bites.
+
+### Security Framework — six elements (slide 9)
+
+- **Threat-Impact Spectrum**
+- **Credentials / Physical Access**
+- **Information Access**
+- **(Inter/Intra)Connections**
+- **Cyber-Physical**
+- **Resilience**
+
+### System Engineering Security — eight lifecycle stages (slides 10–12)
+
+Security is not a phase; it is applied at every stage:
+
+| Stage | Lifecycle band (slide 11) |
+|---|---|
+| Security Requirements | Concept Development |
+| Security Design | Concept → Engineering Development |
+| Security Integration | Engineering Development |
+| Security Testing | Engineering Development |
+| Security in the Supply Chain | Post Development (slide 12) |
+| Security in Operations | Post Development |
+| Security in Maintenance | Post Development |
+| Security in Disposal | Post Development |
+
+Slide 11 sets the first four against the familiar Concept Development → Engineering
+Development → Post Development banner with its operational-deficiencies-in,
+installed-operational-system-out flow. **This is the slide that answers objective 12.2.**
+
+---
+
+## INCOSE System Security Engineering (slides 14–17)
+
+### Two definitions of SSE (slide 14)
+
+> **System Security Engineering (SSE)** is an approach that **identifies, protects from,
+> detects, responds to, and recovers from** anomalous and disruptive events, including
+> those in a cyber contested environment.
+
+> **SSE** is focused on ensuring a system can **function under** anomalous and disruptive
+> events associated with **misuse and malicious behavior**.
+
+The five verbs in the first definition are the NIST Cybersecurity Framework functions in
+order — Identify, Protect, Detect, Respond, Recover. Useful shape for an answer.
+
+### Anomalous and disruptive events (slide 15)
+
+Threats are "many and varied" and split two ways:
+
+| | |
+|---|---|
+| **External** | theft, denial of service attacks, power interruptions |
+| **Internal** | user actions, supporting systems |
+| **Unintentional** | misuse |
+| **Intentional** | malicious |
+
+### Physical security (slide 16)
+
+- Protects from **unauthorized access, misuse, or damage caused by physical actions and
+  events** — theft, vandalism, intrusion.
+- Protects facilities, equipment, resources and personnel through **multiple layers of
+  interdependent systems**: surveillance, intrusion detection, deterrent systems, security
+  guards, protective barriers, locks, access control.
+- **Antitampering features** on hardware detect unauthorized opening or altering of the
+  packaging, either to confirm the content is authentic or to trigger actions that protect
+  sensitive information in the device.
+
+### Cybersecurity and trustworthiness (slide 17)
+
+- **Cybersecurity** — the **confidentiality, integrity, and availability** of information
+  assets. Security management includes controls: policies, practices, procedures,
+  organization structures, and software.
+- **Trustworthiness** — a concept that includes **privacy, reliability, resilience, safety,
+  and security**, therefore worthy of being trusted to fulfill whatever critical requirements
+  may be needed for a system element, system, network, application, mission, business
+  function, enterprise or other entity.
+
+> Note the relationship the deck sets up: cybersecurity is CIA of information;
+> trustworthiness is the wider property that *contains* security alongside privacy,
+> reliability, resilience and safety. An answer that treats them as synonyms misses the
+> point of slide 17.
+
+---
+
+## Senge ch. 17 — Frontiers (slides 19–20)
+
+Five claims, with the two side labels **"Embodying Nature's Patterns"** and
+**"Next Generation Leaders"** running down the right of both slides.
+
+1. **Learning organizations must push beyond boundaries.** 'Frontiers' represent the edges
+   of current knowledge and practice. True learning organizations experiment with new ideas
+   and avoid settling into comfort zones.
+2. **Integration of the five disciplines is essential.** Systems thinking, personal mastery,
+   mental models, shared vision and team learning must be integrated together for deeper
+   learning and resilience.
+3. **Complexity and interconnectedness demand systems thinking.** At the frontiers,
+   organizations face complexity from globalization, technological shifts and ecological
+   interdependence — requiring holistic approaches to avoid fragmented, short-term fixes.
+4. **Sustaining deep change requires new leadership models.** Leaders at the frontiers act
+   as **designers, stewards, and teachers**. They build trust, foster collective
+   intelligence, and create conditions for learning, not command-and-control structures.
+5. **Learning organizations have a moral and global responsibility.** Frontiers extend
+   beyond organizations to society; learning organizations contribute to solving global
+   issues like sustainability, equity, and long-term societal health.
+
+> Point 4 is the same designer/steward/teacher triad as Senge ch. 18, which Module 10
+> covered. Ch. 17 adds the outward turn: points 3 and 5 push past the organization's own
+> boundary.
+
+### >> This is the chapter the team project's top rubric band names <<
+
+The written-report rubric's **191–200 Outstanding** band requires the report to
+"seamlessly integrate **Senge's Chapter 17 'Futures' perspective** with Kossiakoff's
+lifecycle framework." Canvas and the deck both call it **Frontiers**; the rubric calls it
+Futures. Same chapter.
+
+Slides 19–20 are therefore the source material for the team report's Section 16, and the
+lifecycle to integrate it with is the same 13-box roadmap on slide 2 that the report is
+already structured around. The join is available directly: box (13) is literally named
+**System Frontiers and Thinking**, so the report's closing section and Senge ch. 17 land
+on the same box.
+
+---
+
+## Take Aways (slide 21)
+
+1. **All systems have vulnerabilities** (JHU/INCOSE).
+2. **Analyzing systems is critical** to assess vulnerabilities (JHU/INCOSE).
+3. **Security systems engineering creates a comprehensive view** of vulnerabilities
+   (JHU/INCOSE).
+4. **Security frameworks and systems can be carefully utilized** to address vulnerabilities
+   (JHU/INCOSE).
+5. **Thinking in system frontier helps forecast needs and solutions.**
+
+---
+
+## Carry-forward from earlier modules
+
+| Earlier work | Applies here |
+|---|---|
+| **M7A2** software security | IEC 62304, ANSI/AAMI SW96, FDA 2023 cybersecurity guidance, SPDF, SBOM in SPDX/CycloneDX, SAST/DAST — all of it is the Security Requirements/Design/Testing stages on slide 10 |
+| **M7A1** interface requirements | slide 7's "Interface Analysis" is the same analysis, read for threats instead of for data |
+| **M8A1 / M8A2** integration and test | Security Integration and Security Testing stages |
+| **M9 / M10** production and transition | Security in the Supply Chain |
+| **M11** ILS, FMECA, fishbone | Security in Operations, Maintenance and Disposal; FMECA transfers to threat analysis |
+| **M11** Senge ch. 16, systems citizen | ch. 17 point 5 is the same outward turn, one chapter on |
+
+PD-RPM boundary decisions stay as they are: cycler outside, EHR outside, nephrologist
+holds clinical authority, acknowledged system of systems.
+
+---
+
+## Gaps — what has not been supplied
+
+| Item | Status |
+|---|---|
+| **The three written assignments** | **not supplied** — needed to do the work |
+| Lecture video list (Videos tab of the readings page) | not supplied |
+| Kossiakoff ch. 22 text | not supplied; deck covers the JHU half |
+| INCOSE SEH §3.1.12 text | not supplied; §3.1.12 is not named in the deck |
+| Senge ch. 17 text | not supplied; slides 19–20 give five claims, no page references |
+| Module 6 discussion prompt, quiz #5 | still outstanding from earlier |
+
+### One citation discrepancy worth settling
+
+Three author orderings for the course text are in play:
+
+| Source | Order |
+|---|---|
+| **Canvas, Module 12 readings page** | Flanigan, D. A., Seymour, S. J., Biemer, S. M., & Kossiakoff, A. |
+| Most of this coursework | Kossiakoff, A., Biemer, S. M., Seymour, S. J., & Flanigan, D. A. |
+| Team report Part A (carried from 1.2) | Kossiakoff, A., Seymour, S. J., Flanigan, D. A., & Biemer, S. M. |
+
+Canvas is what the instructor wrote, and the assignment sheet has an explicit plagiarism
+and citation section. Settle one order against the book's title page and use it everywhere,
+in the team report especially.

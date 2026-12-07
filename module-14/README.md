@@ -78,3 +78,82 @@ the template can be filled before the concepts exist.
    spend the engineering on making the transition one-handed and under ~2 s.
 5. **PDS fields needing numbers:** key performance targets, dimensions, weight,
    pricing, useful life, reliability, maintenance.
+
+
+---
+
+# PDR deliverables (built)
+
+## Files
+| File | Built by | What it is |
+|---|---|---|
+| `Module_14_PDR_Yard_Tool_Interface.pptx` / `.pdf` | `deck.py` | 17 slides, speaker notes on every slide, a figure on 15 of 17 |
+| `Module_14_PDR_Script.docx` / `.pdf` | `script.py` | Spoken script, **15:11** at 125 wpm; drop the 7 paragraphs marked `[CUT]` for **11:53** |
+| `pugh.py` | — | Criteria, weights, ratings, both screenings. Pugh signs are *derived* from the same 1–5 ratings as the matrix |
+| `plan.py` | — | Spring schedule, forward/backward pass, critical path |
+| `figs.py` | — | All 13 figures, plain line art |
+
+## Product
+**Reaction-Managed Yard Tool Interface.** Needs statement: a manual wheelchair
+user needs to operate a handheld powered yard tool on unimproved ground without
+losing chair stability or the use of both hands.
+
+## The result
+- **Pugh (unweighted, datum = long-reach manual tools): C2 +2, C3 +1, C1 −1.**
+  The raw chart *rejects* the eventual winner.
+- **Weighted on the interview's priorities: C1 and C2 tie at 4.06**, datum 3.80,
+  C3 3.38.
+- **Tie broken by asking which weaknesses are retireable.** C1 loses on
+  mounting, stowage and cost — and the patent search shows wheelchair mounting
+  is mature art (US 4913393, 6390426, 11865054). C2 loses on a foot on soft,
+  sloping ground, which *is* its load path. Strip the three retireable criteria:
+  **C1 4.50, C2 3.94.**
+- **Concept 1 selected.** Chair-mounted counterbalanced boom with a deployable
+  outrigger — the only concept that leaves the chair more stable than it found it.
+
+## Why it hangs together
+- The spring **critical path runs A→B→D→F→G→I→J→L→M**, and B and D are the
+  chair-geometry fit survey and the clamp interface design — i.e. straight
+  through the weakness the screening identified. That fell out of the
+  dependencies; it was not arranged.
+- The **instructor's mobility question is answered as a requirement, not a
+  concept differentiator**: tool interlocked to the wheel locks, no state allows
+  propelling with a live tool, and the engineering target is the transition cost
+  (one-handed, under 2 s) rather than the prohibition.
+- **Cost ranked lowest in the care-provider interview is the pivotal input.**
+  Weight cost the way a consumer product would and Concept 2 wins instead. The
+  deck says so out loud rather than hiding it.
+
+## Research actually done (not asserted from memory)
+- **Patents verified by number:** US 4871154, 4913393, 4969625, 6390426,
+  10932552, 11865054. The finding is that both clusters are mature and nothing
+  joins them.
+- **Benchmarks:** raised beds 2.5–3 ft, 18 in max reach to centre, ADA-derived
+  48 × 32 in footprints, Easi-Grip long-reach set ≈ $200.
+- **ISO 7176-1 is a test method with no pass threshold.** That is why the PDS
+  requirement is self-referential (θ deployed ≥ θ bare) rather than a number.
+
+## Known soft spots
+- The care-provider interview content from Module 10 was **assumed**, not
+  transcribed, and the contact worked on a paediatric neurobehavioural unit —
+  not this user population. Slide 17 and the script say so explicitly. Correct
+  the interview themes and the weights may move; the deck is built so that only
+  `pugh.py` needs editing.
+- The stability gain is **modelled, not measured**. Week 10 of the spring plan.
+- Concept 2 was rated with a one-orientation foot; a tripod
+  variant would score differently on P1.
+
+## Build
+```
+python3.13 pugh.py    # weights, both Pugh rounds, weighted totals
+python3.13 plan.py    # schedule, float, critical path
+python3.13 figs.py    # 13 figures
+python3.13 deck.py    # the 17-slide deck
+python3.13 script.py  # the spoken script
+soffice --headless --convert-to pdf Module_14_PDR_Yard_Tool_Interface.pptx
+```
+
+## Still outstanding for the packet
+The **Product Design Specification** itself (separate PDF on the supplied
+template) is not built. The deck covers its highlights; the full 27-field
+document is the remaining deliverable.

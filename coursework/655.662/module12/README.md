@@ -233,11 +233,59 @@ holds clinical authority, acknowledged system of systems.
 
 ---
 
+## The three assignments
+
+| | Assignment | Ask | Length | Points | Status |
+|---|---|---|---|---|---|
+| **M12A1** | Problem Set 22.1 | Kossiakoff Problem 22.1 for the remote care system | **2 pages** | 10 | **done** |
+| M12A2 | — | not supplied | — | — | — |
+| M12A3 | — | not supplied | — | — | — |
+
+### M12A1 — Problem 22.1
+
+Due Monday 11:59 pm, one attempt, file upload. **The problem text was never supplied**;
+the deliverable was built against the grading criteria, which state the content exactly.
+
+The rubric's bands, and what the 10-point band requires:
+
+| Points | Level | What it wants |
+|---|---|---|
+| 0–3 | None | nothing on external entities, concerns or context diagram |
+| 4–6 | Limited | a few entities, vague, little or no context diagram |
+| 7–8 | Fair | several relevant entities and concerns, some attempt at a diagram, partial application |
+| 9 | Good | multiple entities and concerns, **their influence on system development**, a clear diagram, solid SE application |
+| **10** | **Excellent** | **comprehensive** entities (patients, caregivers, hospitals, insurers, telecom providers, regulators) and concerns (**interoperability, cybersecurity, compliance, reliability, usability**), a **professional-quality context diagram integrated with narrative**, strong application of Kossiakoff's process, holistic and well-structured |
+
+How the deliverable answers it:
+
+- **Figure 1** is a black-box context diagram with **twelve external entities** arranged by
+  relationship kind — home segment left, clinical and enterprise right, controls above,
+  supporting services below. Solid arrows are boundary flows, dashed arrows are controls.
+  Interface IDs **IR-1 to IR-5 are carried forward from M7A1**, so the diagram is
+  continuous with the interface register rather than a fresh invention.
+- All six entity types the rubric names are present, plus the cycler, the mains supply,
+  the cycler manufacturer, the supplies vendor and the clinician workstation.
+- **Table 1** gives each entity, what crosses the boundary, and the concerns it creates.
+- **Table 2** regroups the same material under the rubric's own five concern words and
+  states what each **forces into the design** — that is the "influence on development"
+  clause of the 9- and 10-point bands.
+- A security section ties the diagram to **objectives 12.1–12.4**: every arrow is a
+  boundary crossing, so the context diagram enumerates the attack surface and is the input
+  to slide 7's **Interface Analysis**. IR-2 is the confidentiality and availability
+  exposure, IR-1 the integrity exposure, IR-3 the consequence multiplier.
+- The closing point: **eight of the twelve entities have no contractual relationship with
+  the program**, so engineering has no leverage over them and the work shifts to
+  agreement-making, tolerance and instrumentation.
+
+Built with `m12a1_figure.js` (SVG → PNG) and `build_m12.js` (`build_m11.js` plus a `fig`
+block for both output paths). **Verified 2 pages in both the print PDF and the .docx.**
+
 ## Gaps — what has not been supplied
 
 | Item | Status |
 |---|---|
-| **The three written assignments** | **not supplied** — needed to do the work |
+| M12A2 and M12A3 assignment sheets | **not supplied** |
+| **Kossiakoff Problem 22.1 text** | **not supplied** — M12A1 was built against the grading criteria instead |
 | Lecture video list (Videos tab of the readings page) | not supplied |
 | Kossiakoff ch. 22 text | not supplied; deck covers the JHU half |
 | INCOSE SEH §3.1.12 text | not supplied; §3.1.12 is not named in the deck |

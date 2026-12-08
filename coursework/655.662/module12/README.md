@@ -238,7 +238,7 @@ holds clinical authority, acknowledged system of systems.
 | | Assignment | Ask | Length | Points | Status |
 |---|---|---|---|---|---|
 | **M12A1** | Problem Set 22.1 | Kossiakoff Problem 22.1 for the remote care system | **2 pages** | 10 | **done** |
-| M12A2 | — | not supplied | — | — | — |
+| **M12A2** | Problem Set 22.3 | Kossiakoff Problem 22.3 for the remote care system | **2 pages** | 10 | **done** |
 | M12A3 | — | not supplied | — | — | — |
 
 ### M12A1 — Problem 22.1
@@ -280,12 +280,53 @@ How the deliverable answers it:
 Built with `m12a1_figure.js` (SVG → PNG) and `build_m12.js` (`build_m11.js` plus a `fig`
 block for both output paths). **Verified 2 pages in both the print PDF and the .docx.**
 
+### M12A2 — Problem 22.3
+
+Problem text not supplied again; built against the grading criteria, which say what the
+problem asks: **which security type is most critical for the system, and why — especially
+during initial development.**
+
+| Points | Level | What it wants |
+|---|---|---|
+| 4–6 | Limited | a security type named vaguely, e.g. just "cybersecurity" |
+| 7–8 | Fair | a relevant type with partial reasoning |
+| 9 | Good | a critical type with strong justification, **why it matters in the early development phase**, good SE integration |
+| **10** | **Excellent** | **the most critical** type, connected to **patient safety, regulatory compliance and system integrity**, justified **during initial development**, with technical *and* systems engineering reasoning from **Kossiakoff's framework**, showing deep understanding of healthcare vulnerabilities |
+
+**The answer chosen: integrity of the clinical data path.** Deliberately not the reflexive
+one. The argument:
+
+- PD-RPM holds no clinical authority — it is a decision-support path, so the property that
+  makes it safe is that what comes out is faithful to what went in.
+- A three-property table (integrity, confidentiality, availability) against PD-RPM, with a
+  decisive final column: **can it be retrofitted?** Encryption and access control are
+  layers; provenance is structural. Confidentiality failures are severe but reportable and
+  recoverable; availability failures are visible and already have a designed response
+  (device-silent status); **an integrity failure is silent by construction.**
+- Three interfaces carry the exposure — IR-1 (unmodifiable Class II device, firmware
+  schema drift), IR-2 (72 h buffering plus a public carrier), IR-3 (the record of truth).
+- **Why during initial development**, three converging arguments: the course places
+  Security Requirements in Concept Development; Kossiakoff's cost structure makes
+  architectural properties irreversible; and the HIPAA Security Rule's integrity standard
+  plus the software safety classification are both set before detailed design.
+- **A worked failure end to end** — a firmware revision reorders fields and changes units,
+  the record stays well-formed, net ultrafiltration reads normal for a patient who is
+  declining, no alert fires, the alert-latency KPP is met perfectly on wrong data, and the
+  values cross IR-3 into the EHR. *A confidentiality control would not have touched this;
+  an availability control would have reported the system fully healthy, because it was.*
+- **Proving it** — the insight that integrity requirements are verified by demonstrating
+  the system **refuses** things, which makes them negative tests, and a negative test can
+  only be written against a requirement that named the rejection behavior. Another reason
+  the decision cannot wait.
+
+Verified 2 pages in both the print PDF and the .docx.
+
 ## Gaps — what has not been supplied
 
 | Item | Status |
 |---|---|
-| M12A2 and M12A3 assignment sheets | **not supplied** |
-| **Kossiakoff Problem 22.1 text** | **not supplied** — M12A1 was built against the grading criteria instead |
+| M12A3 assignment sheet | **not supplied** |
+| **Kossiakoff Problem 22.1 and 22.3 text** | **not supplied** — both built against the grading criteria instead |
 | Lecture video list (Videos tab of the readings page) | not supplied |
 | Kossiakoff ch. 22 text | not supplied; deck covers the JHU half |
 | INCOSE SEH §3.1.12 text | not supplied; §3.1.12 is not named in the deck |

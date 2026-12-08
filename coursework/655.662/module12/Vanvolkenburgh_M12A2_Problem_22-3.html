@@ -1,0 +1,66 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  @page { size: letter portrait; margin: 0.62in 0.8in; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
+         font-size: 10.2pt; margin: 0; color: #000; }
+  .hdr { line-height: 1.2; font-size: 10pt; }
+  .rule { border-bottom: 0.75pt solid #999; margin: 5pt 0 7pt; }
+  h1 { font-size: 11.6pt; margin: 0 0 6pt; }
+  h2 { font-size: 10.4pt; margin: 6pt 0 2.5pt; }
+  p { text-align: left; margin: 0 0 4pt; line-height: 1.22; }
+  table.s { width: 100%; border-collapse: collapse; font-size: 7.5pt; margin: 3pt 0 5pt; }
+  table.s th, table.s td { border: 0.6pt solid #1a1a1a; padding: 1.5pt 3.4pt;
+       vertical-align: top; line-height: 1.14; }
+  table.s th { background: #e8e8e8; text-align: left; }
+  table.s td.k { font-weight: bold; }
+  figure { margin: 5pt 0 6pt; text-align: center; page-break-inside: avoid; }
+  figure img { width: 100%; max-width: 100%; }
+  figcaption { font-size: 8.4pt; font-style: italic; color: #444; margin-top: 2pt; }
+</style>
+
+<div class="hdr">
+  <b>Vance Vanvolkenburgh</b><br>
+  655.662 — Introduction to Healthcare Systems Engineering<br>
+  Module 12 | M12A2: Problem Set 22.3
+</div>
+<div class="rule"></div>
+
+<h1>Problem 22.3 — The Most Critical Security Type for PD-RPM, and Why It Must Be Settled First</h1>
+<p>Problem 22.3 asks which type of security matters most for the system, and why it is critical during initial development. For the Peritoneal Dialysis Remote Patient Monitoring System (PD-RPM) the answer is <strong>integrity of the clinical data path</strong> — the assurance that every observation presented to a clinician is the observation the patient actually produced, attributed to the right patient, at the right time, unaltered between the cycler and the dashboard.</p>
+<p>This is not the reflexive answer. Confidentiality is what "security" normally summons in healthcare. The argument below is that confidentiality is the more <em>visible</em> risk and integrity the more <em>critical</em> one, and that the distinction matters most while the architecture is still being fixed.</p>
+<h2>Why integrity, and not confidentiality or availability</h2>
+<p>PD-RPM produces exactly one thing of value: a clinical inference that a home dialysis patient may be developing peritonitis or losing ultrafiltration capacity. It holds no clinical authority of its own; the nephrologist decides. The system is therefore a <strong>decision-support path</strong>, and the only property that makes a decision-support path safe is that what comes out the far end is faithful to what went in. Compare the three classical properties against that purpose.</p>
+<table class="s">
+  <colgroup><col style="width:15%"><col style="width:29%"><col style="width:28%"><col style="width:28%"></colgroup>
+  <tr><th>Property</th><th>What a failure looks like in PD-RPM</th><th>Who is harmed, and how far</th><th>Can it be added later?</th></tr>
+  <tr><td class="k"><strong>Integrity</strong></td><td>A treatment record is altered, truncated, duplicated, or bound to the wrong patient identifier. Net ultrafiltration reads normal when it is falling.</td><td>The patient, directly. The nephrologist acts on a false picture, and the error propagates into the EHR over IR-3, where it outlives the monitoring episode and informs later care.</td><td><strong>No.</strong> Provenance is structural. It lives in how records are identified, bound, buffered and reconciled across IR-1, IR-2 and IR-3.</td></tr>
+<tr><td class="k">Confidentiality</td><td>Protected health information is disclosed to an unauthorized party.</td><td>The patient, seriously, through privacy harm and a reportable breach. The clinical decision itself remains correct.</td><td>Largely yes. Encryption in transit and at rest, role-based access and audit are layers that can be strengthened over an existing architecture.</td></tr>
+<tr><td class="k">Availability</td><td>The monitoring path stops carrying data.</td><td>The patient, but bounded: PD-RPM already reports device silence as an event in its own right, and scheduled clinic contact remains the fallback.</td><td>Partly. Buffering depth and ride-through are design parameters that can be tuned after the fact.</td></tr>
+  </table>
+<p>The decisive column is the last one. A confidentiality failure is severe, reportable and recoverable; an availability failure is visible and already has a designed response. <strong>An integrity failure is silent by construction.</strong> A corrupted record that is still well-formed looks exactly like a reassuring result, and the system will deliver it inside the fifteen-minute alert latency the program committed to.</p>
+<h2>Where PD-RPM is exposed</h2>
+<p>Three boundary crossings carry the integrity risk, and the far side of each lies outside the program's control.</p>
+<table class="s">
+  <colgroup><col style="width:13%"><col style="width:44%"><col style="width:43%"></colgroup>
+  <tr><th>Interface</th><th>The integrity exposure</th><th>What the design must therefore carry</th></tr>
+  <tr><td class="k">IR-1</td><td>The PD cycler is a separately regulated Class II device the program may not modify. Firmware revisions can change the treatment-record schema without notice, and a silently mis-parsed field is indistinguishable from a real measurement.</td><td>Schema validation with a named rejection reason rather than a default value, a per-session checksum, and an installed-base register recording which firmware revision is in which home.</td></tr>
+<tr><td class="k">IR-2</td><td>Records are buffered in the home for up to 72 hours and carried over a public LTE-M network the program does not control. Buffered data is at rest in an unattended residence and in flight across infrastructure with its own provisioning changes.</td><td>Authenticated, integrity-protected transport rather than encryption alone; ordered reconciliation on reconnection; and an explicit account of records expected against records received.</td></tr>
+<tr><td class="k">IR-3</td><td>The EHR is the record of truth. Anything written there is consumed by clinicians who never see PD-RPM and cannot judge its confidence.</td><td>Mutual certificate authentication on TLS 1.3, patient identity bound at the source rather than matched downstream, and no write that cannot state its provenance.</td></tr>
+  </table>
+<h2>Why it must be settled during initial development</h2>
+<p>Three arguments converge, and together they are the systems engineering case rather than the technical one.</p>
+<p><strong>First, the course places it there explicitly.</strong> System engineering security is taught as eight activities spanning the whole lifecycle — requirements, design, integration, testing, supply chain, operations, maintenance, disposal — and <strong>Security Requirements sits in Concept Development</strong>, before any design exists. Security is treated as a quality the architecture carries, not a subsystem added to it.</p>
+<p><strong>Second, Kossiakoff's cost structure makes it irreversible in practice.</strong> Concept development commits the overwhelming majority of lifecycle cost while spending very little of it, because it fixes the architecture. Integrity is an architectural property: it is decided by whether each observation carries an identity, a timestamp and a provenance chain from the moment it is acquired. A program that defers that decision is not deferring a feature. It is choosing a record format, a buffering scheme and an interface contract that cannot later be made to carry what was never put in them, across three interfaces governed by agreements with parties outside the boundary.</p>
+<p><strong>Third, it is the property the regulators actually test.</strong> The HIPAA Security Rule carries a distinct integrity standard alongside confidentiality, requiring that electronic protected health information not be improperly altered or destroyed. For software in a medical context, the safety classification that drives the entire verification burden is assigned on the basis of what harm a software failure could cause — and the harm PD-RPM can cause is a wrong clinical picture, which is an integrity failure by definition. That classification is made before detailed design, so the evidence obligations it creates must be designed for from the start.</p>
+<h2>A concrete failure, end to end</h2>
+<p>The abstraction is worth grounding. Suppose the cycler manufacturer issues a firmware revision that reorders two fields in the treatment record and reports net ultrafiltration in different units. Nothing is broken: the device is correct, the revision is documented in release notes the program never receives, and the record is still well-formed. The gateway parses positionally, as a parser written against one revision does. Net ultrafiltration now reads as a comfortable positive number for a patient whose actual ultrafiltration is falling.</p>
+<p>What follows is the part that matters. No alert fires, because the trend looks stable. The fifteen-minute alert latency is met perfectly, on data that is wrong. The values cross IR-3 into the EHR, where a clinician who has never heard of PD-RPM reads them at the next clinic visit as the patient's objective record. The patient is losing membrane function and the entire monitoring apparatus is reporting that they are well. <strong>A confidentiality control would not have touched this. An availability control would have reported the system as fully healthy, because it was.</strong></p>
+<p>Each obligation below breaks the chain at a different point — schema validation rejects the layout, the installed-base register flags the unrecognized revision, provenance records which revision produced the value — and any one turns a silent clinical failure into a visible engineering one.</p>
+<h2>Proving it</h2>
+<p>Integrity requirements are verified differently from most requirements, and this is the second reason they cannot wait. Most verification demonstrates that the system <strong>does</strong> something: renders a queue in three seconds, delivers a summary within fifteen minutes. Integrity verification mostly demonstrates that the system <strong>refuses</strong> to do something — accepts no record it cannot attribute, substitutes no default for a missing field, writes nothing it cannot account for. Those are negative tests, and a negative test can only be written against a requirement that named the rejection behavior in the first place.</p>
+<p>In practice that means fault injection against IR-1 with malformed and revised schemas, a flagged synthetic patient identity driven through every real element of the path, and a standing reconciliation audit. None of it is expensive, and all of it depends on decisions taken while the requirements baseline is still open.</p>
+<h2>What this commits the program to</h2>
+<p>Naming integrity as the critical security type is only useful if it changes the work. For PD-RPM it produces four obligations belonging in the requirements baseline rather than a later security review: every accepted observation carries a unique enrolled patient identifier and an acquisition timestamp bound at the point of acquisition; every interface validates structure and rejects with a named reason rather than substituting a default; every transmission is authenticated at both ends, not merely encrypted; and the system reconciles expected against received records so that a gap is reported as a gap. The last is the one most often omitted, and the one that stops a quiet absence of data being read as a reassuring presence of health.</p>
+<p>Confidentiality and availability still have to be engineered, and the trustworthiness framing in the course material is deliberate in holding privacy, reliability, resilience, safety and security together as one property. But of the three classical security types, integrity is the one PD-RPM cannot buy back later, the one whose failure reaches the patient through the clinician, and therefore the one the architecture has to be built around first.</p>

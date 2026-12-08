@@ -239,12 +239,21 @@ holds clinical authority, acknowledged system of systems.
 |---|---|---|---|---|---|
 | **M12A1** | Problem Set 22.1 | Kossiakoff Problem 22.1 for the remote care system | **2 pages** | 10 | **done** |
 | **M12A2** | Problem Set 22.3 | Kossiakoff Problem 22.3 for the remote care system | **2 pages** | 10 | **done** |
-| M12A3 | — | not supplied | — | — | — |
+| **M12A3** | 5th Discipline Futures | Senge ch. 17: three critical system "Futures" within healthcare | **2 pages** | 10 | **done** |
 
 ### M12A1 — Problem 22.1
 
-Due Monday 11:59 pm, one attempt, file upload. **The problem text was never supplied**;
-the deliverable was built against the grading criteria, which state the content exactly.
+Due Monday 11:59 pm, one attempt, file upload.
+
+> **Problem 22.1, verbatim:** "Given a security system to protect a building, what external
+> entities and concerns would affect the building's system? Utilize a context diagram to
+> assist development of your system."
+
+The text arrived after the draft was built against the grading criteria, and confirmed it.
+Note the substitution: the book poses a **building security system**, and the assignment
+directs the same question at the remote care system. The opening now says so. "Utilize a
+context diagram **to assist development**" is why the closing section is about influence on
+development rather than about the diagram itself.
 
 The rubric's bands, and what the 10-point band requires:
 
@@ -282,9 +291,13 @@ block for both output paths). **Verified 2 pages in both the print PDF and the .
 
 ### M12A2 — Problem 22.3
 
-Problem text not supplied again; built against the grading criteria, which say what the
-problem asks: **which security type is most critical for the system, and why — especially
-during initial development.**
+> **Problem 22.3, verbatim:** "Which would be the most critical security type during the
+> initial development phase of a system? Why would this be critical?"
+
+The text arrived after the draft was built against the grading criteria, and confirmed it.
+One refinement followed: the opening now names the type in the course's own vocabulary —
+physical, cyber, information, and the deck's six security concerns — answers **data
+security**, and only then sharpens to the property inside it.
 
 | Points | Level | What it wants |
 |---|---|---|
@@ -321,12 +334,45 @@ one. The argument:
 
 Verified 2 pages in both the print PDF and the .docx.
 
+### M12A3 — 5th Discipline Futures
+
+> **The ask:** "5th Discipline Chapter 17: What do you see as 3 critical system 'Futures'
+> within Healthcare?"
+
+Satisfies learning objective 5 alone, not 1–5 like the other two. The 10-point band wants
+three futures, each well-justified and forward-looking, integrating **healthcare systems
+engineering principles with Senge's framework of systemic frontiers**, and showing
+**technological, organizational and societal** implications plus creativity and foresight.
+Its 9-point examples are the obvious four: AI-enabled care, integrated telehealth,
+personalized medicine, learning health systems.
+
+**The selection test used, taken from the chapter itself:** a frontier is the edge of
+current knowledge and practice, so a future is critical only if it **breaks something we
+currently rely on**, not if it merely accelerates what we already do. The three chosen:
+
+| Future | SE assumption it breaks | Senge frontier |
+|---|---|---|
+| **Learning health system** — care that revises itself from its own operation | that a fielded system has a stable configuration baseline to verify and maintain against | pushing beyond existing boundaries; integrating the five disciplines |
+| **The home as a clinical site** | that the operational environment can be specified, surveyed and controlled | moral and global responsibility — answerable for who it reaches and who it leaves out |
+| **Clinical judgment shared with machines** | that verification describes a system whose behavior is fixed at the moment of test | mental models made explicit and tested; leaders as designers, stewards and teachers |
+
+The strongest single connection: **a machine learning model is a mental model** — Senge's
+second discipline — made explicit, operationalized and applied at a scale no individual
+clinician could reach. The frontier is not whether it works but whether institutions
+develop the practice of surfacing and testing those models.
+
+Closes on practical foresight, which the top band asks for by name: specify for change
+rather than a frozen state, make reach a requirement rather than a report, and treat model
+provenance as an interface. Each is cheap early and near impossible to retrofit, which is
+the same argument the module makes about security.
+
+Verified 2 pages in both the print PDF and the .docx.
+
 ## Gaps — what has not been supplied
 
 | Item | Status |
 |---|---|
-| M12A3 assignment sheet | **not supplied** |
-| **Kossiakoff Problem 22.1 and 22.3 text** | **not supplied** — both built against the grading criteria instead |
+| Kossiakoff ch. 22 body text | not supplied; both problem statements now in hand and both confirmed the drafts |
 | Lecture video list (Videos tab of the readings page) | not supplied |
 | Kossiakoff ch. 22 text | not supplied; deck covers the JHU half |
 | INCOSE SEH §3.1.12 text | not supplied; §3.1.12 is not named in the deck |

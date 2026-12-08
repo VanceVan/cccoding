@@ -3,10 +3,11 @@ module.exports = {
   title: 'Problem 22.1 — External Entities, Their Concerns, and the Context of PD-RPM',
   blocks: [
 
-['p', 'Problem 22.1 asks which entities outside a system it must interact with, what concerns those ' +
-  'interactions raise, and how the result is expressed as a context diagram. For the Peritoneal Dialysis ' +
-  'Remote Patient Monitoring System (PD-RPM) the answer is unusually consequential, because **the system ' +
-  'of interest is small and its environment is large**. PD-RPM owns the sensing, trending, alerting and ' +
+['p', 'Problem 22.1 poses a security system protecting a building and asks which external entities and ' +
+  'concerns would affect it, with a context diagram used to assist development. Directed at the remote ' +
+  'care system, the question becomes the sharper one, because **the system ' +
+  'of interest is small and its environment is large**. The Peritoneal Dialysis Remote Patient Monitoring ' +
+  'System (PD-RPM) owns the sensing, trending, alerting and ' +
   'escalation logic and the interfaces around it. It does not own the cycler, the network, the record ' +
   'system, the clinical decision, the supply chain or the home. Twelve external entities sit on the ' +
   'boundary, and the program holds a contract with only four of them.'],

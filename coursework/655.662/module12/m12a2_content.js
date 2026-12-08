@@ -3,15 +3,16 @@ module.exports = {
   title: 'Problem 22.3 — The Most Critical Security Type for PD-RPM, and Why It Must Be Settled First',
   blocks: [
 
-['p', 'Problem 22.3 asks which type of security matters most for the system, and why it is critical during ' +
-  'initial development. For the Peritoneal Dialysis Remote Patient Monitoring System (PD-RPM) the answer ' +
-  'is **integrity of the clinical data path** — the assurance that every observation presented to a ' +
-  'clinician is the observation the patient actually produced, attributed to the right patient, at the ' +
-  'right time, unaltered between the cycler and the dashboard.'],
+['p', 'Problem 22.3 asks which security type is most critical during the initial development phase of a ' +
+  'system, and why. The module names three — physical, cyber and information — and sets six security ' +
+  'concerns against a remote care system, among them data security. For the Peritoneal Dialysis Remote ' +
+  'Patient Monitoring System (PD-RPM) the answer is **data security**, and within it the property that ' +
+  'governs everything else is not confidentiality but **integrity of the clinical data path**: the ' +
+  'assurance that every observation presented to a clinician is the one the patient actually produced, ' +
+  'attributed to the right patient, at the right time, unaltered between the cycler and the dashboard.'],
 
-['p', 'This is not the reflexive answer. Confidentiality is what "security" normally summons in healthcare. ' +
-  'The argument below is that confidentiality is the more *visible* risk and integrity the more *critical* ' +
-  'one, and that the distinction matters most while the architecture is still being fixed.'],
+['p', 'This is not the reflexive answer. Confidentiality is what "security" normally summons in healthcare; ' +
+  'the argument below is that it is the more *visible* risk and integrity the more *critical* one.'],
 
 ['h2', 'Why integrity, and not confidentiality or availability'],
 
@@ -71,9 +72,8 @@ module.exports = {
   'commits the overwhelming majority of lifecycle cost while spending very little of it, because it fixes ' +
   'the architecture. Integrity is an architectural property: it is decided by whether each observation ' +
   'carries an identity, a timestamp and a provenance chain from the moment it is acquired. A program that ' +
-  'defers that decision is not deferring a feature. It is choosing a record format, a buffering scheme and ' +
-  'an interface contract that cannot later be made to carry what was never put in them, across three ' +
-  'interfaces governed by agreements with parties outside the boundary.'],
+  'defers that decision is choosing a record format, a buffering scheme and an interface contract that ' +
+  'cannot later be made to carry what was never put in them.'],
 
 ['p', '**Third, it is the property the regulators actually test.** The HIPAA Security Rule carries a ' +
   'distinct integrity standard alongside confidentiality, requiring that electronic protected health ' +
@@ -99,9 +99,8 @@ module.exports = {
   'apparatus is reporting that they are well. **A confidentiality control would not have touched this. ' +
   'An availability control would have reported the system as fully healthy, because it was.**'],
 
-['p', 'Each obligation below breaks the chain at a different point — schema validation rejects the layout, ' +
-  'the installed-base register flags the unrecognized revision, provenance records which revision ' +
-  'produced the value — and any one turns a silent clinical failure into a visible engineering one.'],
+['p', 'Each of the four obligations below would have broken this chain at a different point, turning a ' +
+  'silent clinical failure into a visible engineering one.'],
 
 ['h2', 'Proving it'],
 
@@ -114,9 +113,9 @@ module.exports = {
   'in the first place.'],
 
 ['p', 'In practice that means fault injection against IR-1 with malformed and revised schemas, a flagged ' +
-  'synthetic patient identity driven through every real element of the path, and a standing reconciliation ' +
-  'audit. None of it is expensive, and all of it depends on decisions taken while the requirements ' +
-  'baseline is still open.'],
+  'synthetic patient identity driven through every real element of the path, and a standing ' +
+  'reconciliation audit — none of it expensive, all of it dependent on decisions taken while the ' +
+  'requirements baseline is still open.'],
 
 ['h2', 'What this commits the program to'],
 

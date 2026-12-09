@@ -165,10 +165,11 @@ P("What is not available is using battery A because it was bought and making the
 
 H("Part B — Regulatory Considerations for a Deep Brain Stimulation Device", 12, before=11)
 
-P("A deep brain stimulation system is a **Class III** device: it is implanted, it is "
-  "life-sustaining or presents a potential unreasonable risk of illness or injury, and "
-  "general and special controls are not sufficient to assure its safety and "
-  "effectiveness, so it requires **premarket approval** rather than the 510(k) "
+P("A deep brain stimulation system is a **Class III** device: it is implanted in the "
+  "brain, it is of substantial importance in preventing impairment of health and "
+  "presents a potential unreasonable risk of illness or injury, and general and special "
+  "controls are not sufficient to assure its safety and effectiveness, so it requires "
+  "**premarket approval** rather than the 510(k) "
   "substantial-equivalence route available to Class II devices [5]. Medtronic's Activa "
   "system follows exactly that path: PMA **P960009**, originally approved in 1997 under "
   "product code MHY for unilateral thalamic stimulation of tremor, with the Parkinson's "
@@ -197,8 +198,9 @@ ref(1, "G. E. Dieter and L. C. Schmidt, *Engineering Design*, 5th ed. New York, 
        "McGraw-Hill, 2013, ch. 18.")
 ref(2, "ASME International, *Code of Ethics of Engineers*. New York, NY, USA: American "
        "Society of Mechanical Engineers.")
-ref(3, "R. T. DeGeorge, “Ethical responsibilities of engineers in large organizations,” "
-       "*Business and Professional Ethics Journal*, vol. 1, pp. 1–14, 1981.")
+ref(3, "R. T. DeGeorge, “Ethical responsibilities of engineers in large organizations: "
+       "The Pinto case,” *Business and Professional Ethics Journal*, vol. 1, pp. 1–14, "
+       "1981.")
 ref(4, "U.S. Food and Drug Administration, *PMA database: P960009, Activa Tremor Control "
        "System*, including supplement S007 (2002) and later supplements.")
 ref(5, "*Federal Food, Drug, and Cosmetic Act*, section 201(h) and section 515, "

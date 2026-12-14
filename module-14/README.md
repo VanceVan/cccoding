@@ -87,7 +87,7 @@ the template can be filled before the concepts exist.
 ## Files
 | File | Built by | What it is |
 |---|---|---|
-| `Module_14_PDR_Yard_Tool_Interface.pptx` / `.pdf` | `deck.py` | 17 slides, speaker notes on every slide, a figure on 15 of 17 |
+| `Vvanvolkenburgh_Preliminary_Design_Review.pptx` / `.pdf` | `deck.py` | 17 slides, speaker notes on every slide, a figure on 15 of 17 |
 | `Module_14_PDR_Script.docx` / `.pdf` | `script.py` | Spoken script, **15:11** at 125 wpm; drop the 7 paragraphs marked `[CUT]` for **11:53** |
 | `pugh.py` | — | Criteria, weights, ratings, both screenings. Pugh signs are *derived* from the same 1–5 ratings as the matrix |
 | `plan.py` | — | Spring schedule, forward/backward pass, critical path |
@@ -150,7 +150,7 @@ python3.13 plan.py    # schedule, float, critical path
 python3.13 figs.py    # 13 figures
 python3.13 deck.py    # the 17-slide deck
 python3.13 script.py  # the spoken script
-soffice --headless --convert-to pdf Module_14_PDR_Yard_Tool_Interface.pptx
+soffice --headless --convert-to pdf Vvanvolkenburgh_Preliminary_Design_Review.pptx
 ```
 
 ## Product Design Specification — built

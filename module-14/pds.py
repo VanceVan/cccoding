@@ -155,7 +155,7 @@ fill("Special Features:", [
  ("b", "**Outrigger deploys with the boom.** The element that adds the reaction load "
        "also widens the base that resists it, so deployment improves stability rather "
        "than spending it."),
- ("b", "**Wheel-lock interlock.** The tool cannot be energised unless the chair's wheel "
+ ("b", "**Wheel-lock interlock.** The tool cannot be energized unless the chair's wheel "
        "locks are set. No system state permits propelling with a live tool."),
  ("b", "**Gas-spring counterbalance.** The tool floats at working height; the hands "
        "steer rather than support."),
@@ -182,7 +182,7 @@ fill("Key Performance Targets:", [
           "Weighed assembly"],
          ["7", "Fit and removal without a transfer, " + LE + " **60 s**, no tools [A]",
           "Timed trial from the seated position"],
-         ["8", "Tool cannot energise with wheel locks released",
+         ["8", "Tool cannot energize with wheel locks released",
           "Functional test of the interlock across all states"]],
         [0.35, 3.6, 2.9])),
  ("n", "[A] marks a target set by the author as a design assumption rather than measured "
@@ -219,7 +219,7 @@ fill("Time to Complete Project:", [
  f"**{SPRING_WEEKS} weeks** of spring-semester effort for detail design, fabrication and "
  "test, of which roughly six weeks are on the bench. Schedule and critical path were "
  "developed with the Critical Path Method.",
- ("b", "Critical path: finalise requirements " + ARR + " chair-geometry fit survey " +
+ ("b", "Critical path: finalize requirements " + ARR + " chair-geometry fit survey " +
        ARR + " clamp interface design " + ARR + " procurement " + ARR +
        " boom fabrication " + ARR + " assembly " + ARR + " stability test " + ARR +
        " rework " + ARR + " final report."),
@@ -249,14 +249,14 @@ fill("Key Subcomponents:", [
          ["S4", "Deployable outrigger", "Extends the rearward contact; preserves the "
                                         "tipping angle"],
          ["S5", "Tool dock and wheel-lock interlock", "Stow, release, and the "
-                                                      "energise permissive"],
+                                                      "energize permissive"],
          ["S6", "Tool head adapter", "Accepts more than one handheld tool"]],
         [0.4, 2.3, 4.0]))])
 
 fill("Dimensions and Form-Factor:", [
  ("b", "**Stowed:** within the chair's own footprint, adding no more than **100 mm** to "
        "overall width [A], so doorway and vehicle clearance is unaffected."),
- ("b", "**Deployed reach:** tool centre reaches **0 to 1.8 m** above ground and up to "
+ ("b", "**Deployed reach:** tool center reaches **0 to 1.8 m** above ground and up to "
        "**0.9 m** forward of the footplate [A]."),
  ("b", "**Outrigger:** extends the rearward ground contact by **150 to 250 mm** [A]; "
        "the value is set by the stability model, not chosen."),
@@ -265,16 +265,16 @@ fill("Dimensions and Form-Factor:", [
 
 fill("Material:", [
  ("t", (["Subcomponent", "Material", "Why"],
-        [["Boom (S2)", "6061-T6 aluminium tube", "Stiffness per unit mass; bendable; "
+        [["Boom (S2)", "6061-T6 aluminum tube", "Stiffness per unit mass; bendable; "
                                                  "corrosion resistant unpainted"],
          ["Clamp (S1)", "Machined 6061-T6 with stainless hardware", "Load path; galvanic "
                                                                     "compatibility"],
          ["Pins, fasteners", "304 stainless", "Outdoor exposure, wet and abrasive"],
-         ["Counterbalance (S3)", "Catalogue gas spring", "Standard part; no bespoke "
+         ["Counterbalance (S3)", "Catalog gas spring", "Standard part; no bespoke "
                                                          "pressure vessel"],
-         ["Dock (S5)", "Glass-filled nylon", "Mouldable, impact tolerant, electrically "
+         ["Dock (S5)", "Glass-filled nylon", "Moldable, impact tolerant, electrically "
                                              "isolating"],
-         ["Outrigger foot (S4)", "TPU over-mould", "Grip on turf without marking paving"]],
+         ["Outrigger foot (S4)", "TPU over-mold", "Grip on turf without marking paving"]],
         [1.5, 2.2, 3.0])),
  ("n", "No material in contact with the user is skin-contact critical for longer than "
        "incidental handling, so biocompatibility testing is not anticipated.")])
@@ -331,7 +331,7 @@ fill("Anticipated Market Demand:", [
 fill("Competing Products:", [
  "The existing solution space modifies the garden rather than the tool, and all of it is "
  "passive and manual.",
- ("b", "**Raised beds** at 2.5 to 3 ft, with an 18 in maximum reach to bed centre and "
+ ("b", "**Raised beds** at 2.5 to 3 ft, with an 18 in maximum reach to bed center and "
        "ADA-derived footprints around 48 " + MU + " 32 in."),
  ("b", "**Long-reach and telescoping hand tools**, e.g. an adaptive long-reach set at "
        "approximately $200."),
@@ -347,7 +347,7 @@ fill("Useful Life and Shelf Life:", [
  ("b", "**Deploy/stow cycles: 5,000** without loss of interlock function or detectable "
        "boom play [A]."),
  ("b", "**Shelf life:** no shelf-life-limited item except the gas spring, which is "
-       "specified as a user-replaceable catalogue part for exactly this reason.")])
+       "specified as a user-replaceable catalog part for exactly this reason.")])
 
 fill("Cost of Installation and Operation:", [
  ("b", "**Installation: $0.** User-installed with no tools and no chair modification."),
@@ -360,7 +360,7 @@ fill("Maintenance Schedule and Location:", [
  ("b", "**Seasonal (user):** rinse and dry, inspect the outrigger foot for wear, check "
        "clamp torque, confirm the interlock inhibits the tool with the locks released."),
  ("b", "**At 5 years or on loss of counterbalance force (user):** replace the gas spring, "
-       "a catalogue part."),
+       "a catalog part."),
  ("b", "**No return-to-base service.** There is no depot step, no calibration, and no "
        "scheduled professional servicing."),
  ("n", "Any maintenance that requires a transfer out of the chair, or a trip to a "
@@ -379,7 +379,7 @@ fill("Reliability:", [
        "week 1 alongside the stability model.")])
 
 fill("End-of-life Strategy:", [
- ("b", "Aluminium and stainless subcomponents are separable and recyclable through "
+ ("b", "Aluminum and stainless subcomponents are separable and recyclable through "
        "ordinary scrap streams."),
  ("b", "The gas spring must be depressurised before disposal; instructions for use will "
        "say so, and the part is designed to be removed without cutting."),
@@ -391,22 +391,22 @@ fill("End-of-life Strategy:", [
 
 # =========================================== Social, Political, Legal
 fill("Safety and Environmental Regulations:", [
- "The regulatory path is set by **labelling and intended use**, not by the hardware, and "
+ "The regulatory path is set by **labeling and intended use**, not by the hardware, and "
  "the two available paths are genuinely different:",
  ("b", "**As a consumer accessory**, with no therapeutic claims: a consumer product under "
        "**CPSC** jurisdiction. The handheld power tool it attaches to carries its own "
        "obligations, which this product must not defeat."),
- ("b", "**If labelled for medical purposes** to assist a person to perform a specific "
+ ("b", "**If labeled for medical purposes** to assist a person to perform a specific "
        "task: a **daily activity assist device, 21 CFR 890.5050, Class I**, exempt from "
        "premarket notification subject to the limitations of 890.9, and GMP-exempt except "
        "for records and complaint files. General controls still apply: establishment "
-       "registration, device listing, labelling under 21 CFR 801, and medical device "
+       "registration, device listing, labeling under 21 CFR 801, and medical device "
        "reporting under 21 CFR 803."),
  "**Decision for this project: the Class I medical path.** It costs little, since the "
  "device is 510(k)-exempt either way, and it keeps the complaint-file and adverse-event "
  "reporting machinery in place for a product whose foreseeable failure is a tip-over "
  "injuring a user who cannot easily self-recover.",
- ("n", "Writing the labelling to avoid the medical column while knowing the real buyers "
+ ("n", "Writing the labeling to avoid the medical column while knowing the real buyers "
        "are disabled users would be cheaper and is the ethical issue this project "
        "explicitly declines.")])
 
@@ -421,7 +421,7 @@ fill("Standards (Including Governing Agency):", [
                                     "tool)"],
          ["**IEC 61058-2-6**", "IEC", "Switches for such tools — constrains any "
                                       "lock-on or interlock provision"],
-         ["**21 CFR 801 / 803**", "FDA", "Labelling and medical device reporting under "
+         ["**21 CFR 801 / 803**", "FDA", "Labeling and medical device reporting under "
                                          "general controls"],
          ["**16 CFR / CPSA**", "CPSC", "Applies instead if the consumer path is taken"]],
         [1.6, 0.8, 4.1])),
@@ -474,11 +474,11 @@ fill("Manufacturing Requirements:", [
        "pressed bushings at the pivots. No castings, no welded pressure-bearing joints."),
  ("b", "**Clamp (S1):** 3-axis CNC machining from bar stock. The only part with tight "
        "tolerances, and the only part whose geometry depends on the chair fit survey."),
- ("b", "**Dock (S5):** injection moulded, single cavity at launch volume."),
+ ("b", "**Dock (S5):** injection molded, single cavity at launch volume."),
  ("b", "**Assembly:** hand assembly with torque-controlled fasteners; no adhesives in "
        "the load path; design for disassembly so the clamp survives a change of chair."),
  ("b", "**Volume assumption:** a few hundred units per year [A], which rules out "
-       "investment-heavy processes and favours machined and catalogue parts over "
+       "investment-heavy processes and favors machined and catalog parts over "
        "tooled ones."),
  ("n", "Every process named is available in a university machine shop, which is a "
        "deliberate constraint: the spring prototype must be buildable by the project "
@@ -487,12 +487,12 @@ fill("Manufacturing Requirements:", [
 fill("Suppliers:", [
  ("t", (["Item", "Source type", "Note"],
         [["6061-T6 tube and bar", "Metals distributor", "Commodity; multiple sources"],
-         ["Gas spring (S3)", "Catalogue manufacturer", "Specified by force and stroke, "
+         ["Gas spring (S3)", "Catalog manufacturer", "Specified by force and stroke, "
                                                        "not bespoke"],
          ["Stainless fasteners, pins", "Fastener distributor", "Commodity"],
-         ["Moulded dock (S5)", "Contract injection moulder", "Tooling is the only "
+         ["Molded dock (S5)", "Contract injection molder", "Tooling is the only "
                                                              "non-recurring cost"],
-         ["TPU over-mould (S4)", "Same moulder", "Two-shot or secondary operation"],
+         ["TPU over-mold (S4)", "Same molder", "Two-shot or secondary operation"],
          ["Machining (S1)", "Job shop or in-house", "Prototype in-house; production "
                                                     "outsourced"]],
         [1.9, 1.9, 2.7])),

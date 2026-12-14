@@ -3,7 +3,7 @@
 computed rather than drawn by eye. Same solver as the Module 11 CPM work."""
 
 ACT = {
- "A": ("Finalise PDS and requirements",            1, []),
+ "A": ("Finalize PDS and requirements",            1, []),
  "B": ("Chair-geometry fit survey",                2, ["A"]),
  "C": ("Boom and counterbalance detail design",    2, ["A"]),
  "D": ("Clamp interface detail design",            2, ["B"]),

@@ -180,7 +180,7 @@ note(s, "Needs sorted into the three Kano bands. The must-be band is where this 
 
 # ------------------------------------------------------------ 6 state of art
 s = slide("State of the art: change the garden, not the tool")
-body(s, ["Raised beds: 2.5–3 ft high, 18 in max reach to centre",
+body(s, ["Raised beds: 2.5–3 ft high, 18 in max reach to center",
          "ADA-derived bed footprints, 48 × 32 in",
          "Long-reach manual tools (Easi-Grip set ≈ $200)",
          "Vertical planters, elevated boxes with knee clearance"], top=2.05, size=17)
@@ -222,7 +222,7 @@ s = slide("PDS highlights", "The entries that are unusual for this product")
 body(s, ["Stability stated as a **delta**, not an absolute",
          (1, "Deployed tipping angle ≥ unmodified chair, per ISO 7176-1"),
          (1, "The standard gives a method, not a threshold — so the chair is the threshold"),
-         "Regulatory path set by **labelling**, not by hardware",
+         "Regulatory path set by **labeling**, not by hardware",
          (1, "Consumer accessory (CPSC) or 21 CFR 890.5050, Class I"),
          "Transition time ≤ 2 s, one-handed, no-look",
          "Fits and removes **without a transfer**"], top=2.0, size=16)
@@ -233,7 +233,7 @@ note(s, "Four entries worth calling out. "
         "measure the chair, then measure the chair with my device deployed, and the second "
         "number may not be worse. That is stricter than it sounds. "
         "Second, whether this is a medical device depends on how I label it, not on what it "
-        "is. As a consumer accessory it sits with CPSC. Labelled for medical purposes it "
+        "is. As a consumer accessory it sits with CPSC. Labeled for medical purposes it "
         "becomes a daily activity assist device, Class I, 510(k) exempt. "
         "Third and fourth come straight from the user: if it takes a transfer to fit, it "
         "will not be used.")
@@ -283,7 +283,7 @@ for fn, title, kick, bullets, nt in [
  ("fig6_concept2.png", "Concept 2 — Ground-bearing monopod rest",
   "Direction B: route the force to the ground",
   ["Telescoping pole, ball joint at the top",
-   "Aluminium tube, moulded foot, stainless joint",
+   "Aluminum tube, molded foot, stainless joint",
    "Nothing attaches to the chair",
    "Repositioned by hand for each work area"],
   "A telescoping pole with a wide foot and a ball joint at the top. Weight and reaction go "
@@ -293,12 +293,12 @@ for fn, title, kick, bullets, nt in [
   "unimproved ground. A foot on soft soil or a slope is the whole concept's load path."),
  ("fig7_concept3.png", "Concept 3 — Body-braced yoke",
   "Direction C: reduce the force the arms see",
-  ["Moulded chest plate strapped to the backrest",
+  ["Molded chest plate strapped to the backrest",
    "Gimbal routes reaction into the trunk",
-   "Webbing and moulded plate; lightest option",
+   "Webbing and molded plate; lightest option",
    "Full freedom of reach"],
   "A gimbal on a chest plate, strapped to the backrest posts, borrowed from camera "
-  "stabiliser vests and fishing gimbal belts. It is the lightest and cheapest option and it "
+  "stabilizer vests and fishing gimbal belts. It is the lightest and cheapest option and it "
   "leaves reach completely free. "
   "It also applies sustained load over the trunk and bony prominences, in a population with "
   "variable trunk control and variable sensation. I researched pressure injuries earlier in "
@@ -361,8 +361,8 @@ note(s, "Fifteen weeks, with about six of them on the bench, which matches the c
 s = slide("Risks and what would change my mind")
 body(s, ["**Top risk:** clamp interface across chair geometries",
          (1, "Retired by the week 1–5 fit survey, on the critical path"),
-         "**Open:** stability gain is modelled, not measured",
-         "**Limitation:** one clinical contact, paediatric unit",
+         "**Open:** stability gain is modeled, not measured",
+         "**Limitation:** one clinical contact, pediatric unit",
          (1, "Transfers on durability and safety, not on this population"),
          "**Reverse the cost weighting and Concept 2 wins** — the ranking is "
          "one interview deep"], top=2.1, size=17, width=7.2)
@@ -370,9 +370,9 @@ pic(s, F("fig5_concept1.png"), 8.1, 2.4, 4.4)
 cap(s, "Selected concept", 8.1, 5.5, 4.4)
 note(s, "Three honest caveats. "
         "The clamp interface is the top risk and the schedule already puts it first. "
-        "The stability claim is modelled and not yet measured. Week ten is when it becomes "
+        "The stability claim is modeled and not yet measured. Week ten is when it becomes "
         "a fact or a problem. "
-        "And my clinical input came from one care provider on a paediatric neurobehavioural "
+        "And my clinical input came from one care provider on a pediatric neurobehavioral "
         "unit, which is not this user population. The durability and safe-unsupervised-use "
         "themes transfer; a ranking of needs for adult wheelchair users doing yard work "
         "really should come from adult wheelchair users doing yard work, and that is the "

@@ -12,7 +12,7 @@ CRIT = {
  "P4":  ("Transition time, work to propel", "One-handed, no-look time to stow the tool and free both hands."),
  "P5":  ("Fits the user's existing chair", "Range of chair geometries accepted without modification to the chair."),
  "P6":  ("Transport and stowed size", "Whether it survives a car transfer and normal chair stowage."),
- "P7":  ("Safe state under fault", "Behaviour when the hand slips, the user is displaced, or power is lost."),
+ "P7":  ("Safe state under fault", "Behavior when the hand slips, the user is displaced, or power is lost."),
  "P8":  ("Durability on unimproved ground", "Tolerance of grit, moisture and impact over a service season."),
  "P9":  ("Cost to the user", "Purchase price delta against the manual long-reach tool set."),
  "P10": ("Trunk loading and pressure risk", "Sustained load applied over the trunk and bony prominences."),

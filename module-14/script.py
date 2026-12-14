@@ -88,11 +88,11 @@ S = [
   "and it does not set a pass mark. So the requirement is self-referential: measure the "
   "tipping angle of the user's bare chair, then measure it with my device deployed, and "
   "the second number may not be worse than the first. Tipping angle is the arctangent "
-  "of the rearward contact offset over the centre-of-mass height, so moving that "
+  "of the rearward contact offset over the center-of-mass height, so moving that "
   "contact backwards grows the angle. That is what the outrigger is for.", False),
  ("Second, whether this is even a medical device depends on how I label it, not on what "
   "it is. Sold as a consumer accessory it sits with the Consumer Product Safety "
-  "Commission. Labelled for medical purposes to help a person perform a specific task, "
+  "Commission. Labeled for medical purposes to help a person perform a specific task, "
   "it becomes a daily activity assist device under 21 CFR 890.5050, Class One, exempt "
   "from premarket notification.", True),
  ("Third and fourth come straight from the user. Transition time under two seconds, and "
@@ -141,8 +141,8 @@ S = [
   "unimproved ground. A foot on soft soil or on a slope is the entire load path.", False)]),
 
 (13, "Concept 3", 50, [
- ("Concept Three. A gimbal on a moulded chest plate strapped to the backrest posts, "
-  "borrowed from camera stabiliser vests. Lightest, cheapest, fits any chair, and "
+ ("Concept Three. A gimbal on a molded chest plate strapped to the backrest posts, "
+  "borrowed from camera stabilizer vests. Lightest, cheapest, fits any chair, and "
   "leaves reach unobstructed.", False),
  ("It also applies sustained load over the trunk and over bony prominences, in a "
   "population with variable trunk control and variable sensation. I wrote a research "
@@ -173,7 +173,7 @@ S = [
  ("Concept Two loses on one thing, but its whole load path terminates in a foot on "
   "soft, sloping, unimproved ground. No amount of design retires that, because it is "
   "not a flaw in the concept. It is the concept.", False),
- ("Strip the three retireable criteria and renormalise and Concept One wins, four point "
+ ("Strip the three retireable criteria and renormalize and Concept One wins, four point "
   "five oh against three point nine four. That is the selection.", False),
  ("I want to flag how much work the clinical interview is doing here. Had cost carried "
   "the weight a consumer product would normally give it, Concept Two wins outright. One "
@@ -195,9 +195,9 @@ S = [
 (17, "Risks and what would change my mind", 45, [
  ("Three honest caveats to close on.", False),
  ("The clamp interface is the top risk, and the schedule already puts it first and on "
-  "the critical path. The stability gain is modelled and not yet measured; week ten is "
+  "the critical path. The stability gain is modeled and not yet measured; week ten is "
   "when that becomes either a fact or a problem.", False),
- ("And my clinical input came from one care provider on a paediatric neurobehavioural "
+ ("And my clinical input came from one care provider on a pediatric neurobehavioral "
   "unit, which is not this population. Durability and safe unsupervised use transfer. "
   "But since reversing one weighting flips my answer, needs ranked by adult wheelchair "
   "users doing yard work is the first thing I would go and get.", True),

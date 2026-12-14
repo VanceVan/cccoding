@@ -230,7 +230,7 @@ def fig_c2():
 def fig_c3():
     fig, ax = _frame()
     hand = chair(ax, lw=1.0, gy=7.0, gx=(-4, 60))
-    # moulded chest plate on the torso
+    # molded chest plate on the torso
     ax.add_patch(Polygon([(16, 29.5), (20, 31), (22, 37), (18, 35.8)],
                  closed=True, fc=FILL, ec=INK, lw=1.2, zorder=7))
     # straps back to the backrest posts
@@ -243,7 +243,7 @@ def fig_c3():
     L(ax, [hand[0], 30], [hand[1], 29], lw=1.1, z=5)
     arw(ax, 34.6, 26.6, 41, 32.5, lw=1.1, c=RED)
     arw(ax, 29, 29.5, 23, 33.2, lw=1.2, c=RED)
-    _call(ax, 62, 48, 19.5, 33.5, "Moulded chest plate, strapped\nto the backrest posts")
+    _call(ax, 62, 48, 19.5, 33.5, "Molded chest plate, strapped\nto the backrest posts")
     _call(ax, 62, 36, 21.4, 34.0, "Gimbal routes the tool reaction\ninto the trunk")
     _call(ax, 62, 22, 34.6, 26.6, "Full freedom of reach — nothing\nstands between user and work")
     ax.text(-5, -5, "Sustained load over bony prominences:\n"
@@ -310,7 +310,7 @@ def fig_gantt():
     ax.spines["bottom"].set_linewidth(0.8)
     ax.grid(axis="x", lw=0.4, c="#dddddd", zorder=0)
     ax.text(T + 0.4, n + 0.6, f"{T} weeks   |   red = critical path   |   "
-            "grey tail = float", ha="right", fontsize=7.0, color=GREY, style="italic")
+            "gray tail = float", ha="right", fontsize=7.0, color=GREY, style="italic")
     fig.savefig(f"{OUT}/fig9_gantt.png", dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
@@ -319,7 +319,7 @@ def fig_gantt():
 def fig_interlock():
     fig, ax = plt.subplots(figsize=(8.6, 2.5))
     ax.set_xlim(0, 172); ax.set_ylim(-14, 42); ax.axis("off")
-    st = [(8, "PROPEL", "wheel locks off|tool de-energised|both hands free"),
+    st = [(8, "PROPEL", "wheel locks off|tool de-energized|both hands free"),
           (64, "SET", "wheel locks on|tool armed|tool docked"),
           (120, "WORK", "wheel locks on|tool live|chair stationary")]
     st = [(x, n, sub.replace("|", chr(10))) for x, n, sub in st]
@@ -332,7 +332,7 @@ def fig_interlock():
                              (120, 108, "dock", 13, False), (64, 52, "release locks", 13, False)):
         arw(ax, x0, y, x1, y, lw=1.1)
         ax.text((x0 + x1) / 2, y + (3.2 if up else -4.6), t, ha="center", fontsize=6.4)
-    ax.text(86, -8, "The tool cannot be energised unless the wheel locks are set. "
+    ax.text(86, -8, "The tool cannot be energized unless the wheel locks are set. "
             "Design target: the whole PROPEL ↔ WORK transition in under 2 s, one-handed, "
             "without looking down.", ha="center", fontsize=7.2, color=GREY, style="italic")
     ax.text(164, 36, "no state allows|propelling with a live tool".replace("|", chr(10)),
@@ -390,7 +390,7 @@ def fig_stability():
     L(ax, [COM[0], COM[0]], [COM[1], GY], lw=0.8, ls=(0, (3, 2)), c=GREY, z=5)
     ax.add_patch(Circle(COM, 2.4, fc="white", ec=INK, lw=1.2, zorder=9))
     ax.add_patch(Circle(COM, 1.0, fc=INK, ec="none", zorder=10))
-    ax.text(COM[0] + 4.0, COM[1] + 1.0, "centre of mass", fontsize=6.8, color=GREY)
+    ax.text(COM[0] + 4.0, COM[1] + 1.0, "center of mass", fontsize=6.8, color=GREY)
 
     # outrigger strut and its contact
     L(ax, [11.5, OUTX], [25.0, GY + 0.6], lw=1.8, c=RED, z=6)
@@ -411,8 +411,8 @@ def fig_stability():
     ax.text(62, 44, "Rearward tipping angle", fontsize=8.8, ha="left")
     ax.text(62, 30, "\u03b8 = arctan( d \u2215 h )", fontsize=8.0, ha="left")
     ax.text(62, 15, "d  horizontal distance from the rearward\n"
-            "    contact to the line of the centre of mass\n"
-            "h  height of the centre of mass",
+            "    contact to the line of the center of mass\n"
+            "h  height of the center of mass",
             fontsize=7.0, ha="left", va="center", color=GREY, linespacing=1.6)
     ax.text(62, -11, "The outrigger moves the rearward contact\n"
             "back, so d grows and \u03b8 grows with it: the\n"

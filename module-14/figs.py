@@ -63,7 +63,7 @@ def fig_kano():
     ax.text(3.5, YT - 1, "Satisfied", fontsize=7.8, ha="left", va="top")
     ax.text(3.5, -YT + 1, "Dissatisfied", fontsize=7.8, ha="left", va="bottom")
     ax.text(XL * 0.1, -YT - 12, "Degree of achievement \u2192", fontsize=7.6,
-            ha="left", va="center", color=GREY)
+            ha="left", va="center")
 
     xs = np.linspace(XL, XR, 300)
     for f in (att, one, must):
@@ -96,7 +96,7 @@ def fig_kano():
         y -= h + 3.0
     bx.text(0, -8.0, "Care-provider interview:  ◆ ranked essential   "
             "◇ important   ○ ranked lowest",
-            fontsize=7.0, color=GREY, style="italic", ha="left", va="center")
+            fontsize=7.0, ha="left", va="center")
 
     fig.subplots_adjust(wspace=0.02)
     fig.savefig(f"{OUT}/fig3_kano.png", dpi=300, bbox_inches="tight", facecolor="white")
@@ -114,11 +114,11 @@ def fig_flow():
                 zorder=5, linespacing=1.35)
 
     cols = [6, 46, 90, 134, 176]
-    ax.text(cols[0] + 15, 71, "Need", ha="center", fontsize=7.6, color=GREY)
-    ax.text(cols[1] + 17, 71, "Functions", ha="center", fontsize=7.6, color=GREY)
-    ax.text(cols[2] + 17, 71, "Directions", ha="center", fontsize=7.6, color=GREY)
-    ax.text(cols[3] + 17, 71, "Concepts", ha="center", fontsize=7.6, color=GREY)
-    ax.text(cols[4] + 8, 71, "Screened", ha="center", fontsize=7.6, color=GREY)
+    ax.text(cols[0] + 15, 71, "Need", ha="center", fontsize=7.6)
+    ax.text(cols[1] + 17, 71, "Functions", ha="center", fontsize=7.6)
+    ax.text(cols[2] + 17, 71, "Directions", ha="center", fontsize=7.6)
+    ax.text(cols[3] + 17, 71, "Concepts", ha="center", fontsize=7.6)
+    ax.text(cols[4] + 8, 71, "Screened", ha="center", fontsize=7.6)
 
     box(cols[0], 28, 30, 18, "Work the yard\nindependently\nfrom the chair", fs=7.0)
 
@@ -150,7 +150,7 @@ def fig_flow():
 
     ax.text(98, -7, "Functional decomposition drove the three directions; "
             "SCAMPER against each direction produced the concepts.",
-            ha="center", fontsize=7.0, color=GREY, style="italic")
+            ha="center", fontsize=7.0)
     fig.savefig(f"{OUT}/fig4_flow.png", dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
@@ -192,7 +192,7 @@ def fig_c1():
     L(ax, [12, 1], [23, 9.5], lw=1.8, z=5)
     L(ax, [-2.5, 4.5], [8.6, 8.6], lw=2.0, z=5)
     arw(ax, 51, 15.8, 58, 22, lw=1.1, c=RED)
-    _call(ax, 66, 46, 30, 28.5, "Parallelogram boom with a gas-spring\ncounterbalance — the arms only guide")
+    _call(ax, 66, 46, 30, 28.5, "Parallelogram boom with a gas-spring\ncounterbalance: the arms only guide")
     _call(ax, 66, 32, 51, 15.8, "Tool at the boom end; reaction reacts\ninto the frame, not the arms")
     _call(ax, -4, 40, 14.5, 24, "Axle-plate\nclamp", ha="left")
     _call(ax, 66, 2, 1.5, 9.0, "Outrigger deploys with the boom\nand widens the rearward base")
@@ -221,7 +221,7 @@ def fig_c2():
     arw(ax, 44.3, 16, 44.3, 10.6, lw=1.2)
     _call(ax, 66, 46, 44.6, 27.8, "Ball joint at the top; the tool\nswings, the pole takes the load")
     _call(ax, 66, 33, 44.3, 13, "Telescoping pole carries weight\nand reaction to the ground")
-    _call(ax, 66, 2, 44, 8.5, "Wide foot — the weak point on\nsoft or sloping ground")
+    _call(ax, 66, 2, 44, 8.5, "Wide foot: the weak point on\nsoft or sloping ground")
     _call(ax, -4, 44, 34, 23.5, "Lanyard only;\nnothing attaches\nto the chair", ha="left")
     fig.savefig(f"{OUT}/fig6_concept2.png", dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
@@ -245,7 +245,7 @@ def fig_c3():
     arw(ax, 29, 29.5, 23, 33.2, lw=1.2, c=RED)
     _call(ax, 62, 48, 19.5, 33.5, "Molded chest plate, strapped\nto the backrest posts")
     _call(ax, 62, 36, 21.4, 34.0, "Gimbal routes the tool reaction\ninto the trunk")
-    _call(ax, 62, 22, 34.6, 26.6, "Full freedom of reach — nothing\nstands between user and work")
+    _call(ax, 62, 22, 34.6, 26.6, "Full freedom of reach: nothing\nstands between user and work")
     ax.text(-5, -5, "Sustained load over bony prominences:\n"
             "pressure-injury risk in exactly the population\nthis device is for",
             fontsize=6.4, color=RED, ha="left", va="center", linespacing=1.5)
@@ -310,39 +310,41 @@ def fig_gantt():
     ax.spines["bottom"].set_linewidth(0.8)
     ax.grid(axis="x", lw=0.4, c="#dddddd", zorder=0)
     ax.text(T + 0.4, n + 0.6, f"{T} weeks   |   red = critical path   |   "
-            "gray tail = float", ha="right", fontsize=7.0, color=GREY, style="italic")
+            "gray tail = float", ha="right", fontsize=7.0)
     fig.savefig(f"{OUT}/fig9_gantt.png", dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
 # ======================================= fig: propel / work interlock states
 def fig_interlock():
-    fig, ax = plt.subplots(figsize=(8.6, 2.5))
-    ax.set_xlim(0, 172); ax.set_ylim(-14, 42); ax.axis("off")
-    st = [(8, "PROPEL", "wheel locks off|tool de-energized|both hands free"),
-          (64, "SET", "wheel locks on|tool armed|tool docked"),
-          (120, "WORK", "wheel locks on|tool live|chair stationary")]
+    fig, ax = plt.subplots(figsize=(9.2, 2.7))
+    ax.set_xlim(0, 176); ax.set_ylim(-16, 48); ax.axis("off")
+    BW = 40.0
+    st = [(4, "PROPEL", "wheel locks off|tool de-energized|both hands free"),
+          (68, "SET", "wheel locks on|tool armed|tool docked"),
+          (132, "WORK", "wheel locks on|tool live|chair stationary")]
     st = [(x, n, sub.replace("|", chr(10))) for x, n, sub in st]
     for x, name, sub in st:
-        R(ax, x, 6, 44, 26, lw=1.3)
-        ax.text(x + 22, 26, name, ha="center", fontsize=8.6, zorder=5)
-        ax.text(x + 22, 14.5, sub, ha="center", va="center", fontsize=6.4,
-                color=GREY, zorder=5, linespacing=1.45)
-    for x0, x1, t, y, up in ((52, 64, "set locks", 26, True), (108, 120, "deploy", 26, True),
-                             (120, 108, "dock", 13, False), (64, 52, "release locks", 13, False)):
+        R(ax, x, 6, BW, 26, lw=1.3)
+        ax.text(x + BW / 2, 26, name, ha="center", fontsize=8.6, zorder=5)
+        ax.text(x + BW / 2, 14.5, sub, ha="center", va="center", fontsize=6.4,
+                zorder=5, linespacing=1.45)
+    # arrows sit in the 24-unit gaps; labels are centred in the gap, clear of both boxes
+    for x0, x1, t, y, up in ((44, 68, "set locks", 26, True),
+                             (108, 132, "deploy", 26, True),
+                             (132, 108, "dock", 13, False),
+                             (68, 44, "release locks", 13, False)):
         arw(ax, x0, y, x1, y, lw=1.1)
-        ax.text((x0 + x1) / 2, y + (3.2 if up else -4.6), t, ha="center", fontsize=6.4)
-    ax.text(86, -8, "The tool cannot be energized unless the wheel locks are set. "
-            "Design target: the whole PROPEL ↔ WORK transition in under 2 s, one-handed, "
-            "without looking down.", ha="center", fontsize=7.2, color=GREY, style="italic")
-    ax.text(164, 36, "no state allows|propelling with a live tool".replace("|", chr(10)),
-            ha="right",
-            fontsize=6.8, color=RED, linespacing=1.4)
+        ax.text((x0 + x1) / 2, y + (4.0 if up else -5.4), t, ha="center", fontsize=6.4)
+    ax.text(88, -11, "The tool cannot be energized unless the wheel locks are set. "
+            "Design target: the whole PROPEL to WORK transition in under 2 s, "
+            "one-handed, without looking down.", ha="center", fontsize=7.2)
+    ax.text(172, 42, "no state allows|propelling with a live tool".replace("|", chr(10)),
+            ha="right", fontsize=6.8, color=RED, linespacing=1.4)
     fig.savefig(f"{OUT}/fig10_interlock.png", dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
-# ================================================= fig: state of the art
 def fig_sota():
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(9.4, 3.2))
     for a in (ax, bx):
@@ -353,10 +355,10 @@ def fig_sota():
     for xx in np.arange(43, 64, 4.5):
         L(ax, [xx, xx], [24, 27.5], lw=0.8, c=GREY, z=6)
     L(ax, [26, 42], [33, 26], lw=1.3, z=6)
-    ax.text(52, 2.0, "raised bed", ha="center", fontsize=7.0, color=GREY)
+    ax.text(52, 2.0, "raised bed", ha="center", fontsize=7.0)
     ax.text(32, 48, "What exists", ha="center", fontsize=9.0)
     ax.text(32, -8, "Raise the bed, shorten the reach,\nlengthen the handle. All passive, all manual.",
-            ha="center", va="center", fontsize=7.0, color=GREY, linespacing=1.5)
+            ha="center", va="center", fontsize=7.0, linespacing=1.5)
 
     hand = chair(bx, lw=1.0, gy=7.0, gx=(-4, 64))
     L(bx, [hand[0], 44], [hand[1], 22], lw=1.6, z=6)
@@ -376,7 +378,7 @@ def fig_sota():
 # ============================================ fig: the stability requirement
 def fig_stability():
     fig, ax = plt.subplots(figsize=(8.4, 3.1))
-    ax.set_xlim(-14, 124); ax.set_ylim(-34, 52); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-14, 124); ax.set_ylim(-46, 52); ax.set_aspect("equal"); ax.axis("off")
 
     GY = 0.0
     L(ax, [-11, 54], [GY, GY], lw=1.4)
@@ -390,7 +392,7 @@ def fig_stability():
     L(ax, [COM[0], COM[0]], [COM[1], GY], lw=0.8, ls=(0, (3, 2)), c=GREY, z=5)
     ax.add_patch(Circle(COM, 2.4, fc="white", ec=INK, lw=1.2, zorder=9))
     ax.add_patch(Circle(COM, 1.0, fc=INK, ec="none", zorder=10))
-    ax.text(COM[0] + 4.0, COM[1] + 1.0, "center of mass", fontsize=6.8, color=GREY)
+    ax.text(COM[0] + 4.0, COM[1] + 1.0, "center of mass", fontsize=6.8)
 
     # outrigger strut and its contact
     L(ax, [11.5, OUTX], [25.0, GY + 0.6], lw=1.8, c=RED, z=6)
@@ -413,15 +415,15 @@ def fig_stability():
     ax.text(62, 15, "d  horizontal distance from the rearward\n"
             "    contact to the line of the center of mass\n"
             "h  height of the center of mass",
-            fontsize=7.0, ha="left", va="center", color=GREY, linespacing=1.6)
+            fontsize=7.0, ha="left", va="center", linespacing=1.6)
     ax.text(62, -11, "The outrigger moves the rearward contact\n"
             "back, so d grows and \u03b8 grows with it: the\n"
             "device that adds the load also widens the\nbase that resists it.",
             fontsize=7.0, ha="left", va="center", linespacing=1.6)
-    ax.text(-13, -33, "PDS requirement: \u03b8 deployed \u2265 \u03b8 bare, measured per "
-            "ISO 7176-1. The standard supplies the method, not a threshold \u2014 so the "
+    ax.text(-13, -41, "PDS requirement: \u03b8 deployed \u2265 \u03b8 bare, measured per "
+            "ISO 7176-1. The standard supplies the method, not a threshold, so the "
             "user's own chair is the threshold.",
-            fontsize=7.2, color=GREY, style="italic", ha="left")
+            fontsize=7.2, ha="left")
     fig.savefig(f"{OUT}/fig12_stability.png", dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
@@ -455,8 +457,100 @@ def fig_retire():
     plt.close(fig)
 
 
+# =========================== ported from Module 10, restyled for this deck
+def fig_problem():
+    fig, ax = plt.subplots(figsize=(8.0, 4.0))
+    ax.set_xlim(0, 214); ax.set_ylim(0, 98); ax.set_aspect("equal"); ax.axis("off")
+    gx0, gx1, gy = 20, 134, 12
+    L(ax, [gx0, gx1], [gy, gy], lw=1.4)
+    for x in np.arange(gx0 + 3, gx1, 7):
+        L(ax, [x, x - 3.5], [gy, gy - 3.4], lw=0.6, c=GREY)
+    ax.add_patch(Circle((62, 28), 16, fc="none", ec=INK, lw=1.3, zorder=4))
+    for th in np.linspace(0, np.pi, 7)[:-1]:
+        L(ax, [62 - 14 * np.cos(th), 62 + 14 * np.cos(th)],
+             [28 - 14 * np.sin(th), 28 + 14 * np.sin(th)], lw=0.5, c=GREY, z=3)
+    ax.add_patch(Arc((62, 28), 25, 25, theta1=105, theta2=255, ec=INK, lw=2.0, zorder=6))
+    ax.add_patch(Circle((97, 18), 6, fc="none", ec=INK, lw=1.1, zorder=4))
+    L(ax, [62, 97], [28, 24], lw=1.1); L(ax, [97, 97], [24, 18], lw=1.1)
+    L(ax, [52, 94], [44, 44], lw=1.6); L(ax, [52, 48], [44, 72], lw=1.6)
+    L(ax, [94, 101], [44, 26], lw=1.1); L(ax, [101, 108], [26, 24], lw=1.4)
+    L(ax, [55, 62], [46, 68], lw=1.5)
+    ax.add_patch(Circle((64, 74), 6.2, fc="white", ec=INK, lw=1.2, zorder=5))
+    L(ax, [62, 86], [68, 58], lw=1.3)
+    L(ax, [86, 118], [58, 22], lw=1.8)
+    ax.add_patch(Circle((119, 20.5), 4.6, fc=FILL, ec=INK, lw=1.2, zorder=5))
+    arw(ax, 119, 20.5, 131, 33, lw=1.5, c=RED)
+    ax.add_patch(Arc((97, 12), 54, 54, theta1=26, theta2=58, ec=RED, lw=1.0,
+                     ls=(0, (3, 2)), zorder=5))
+    arw(ax, 112.5, 32.5, 108, 36.5, lw=1.0, c=RED)
+    ax.add_patch(Circle((97, 12), 1.8, fc=RED, ec="none", zorder=6))
+    ax.add_patch(Arc((62, 68), 104, 104, theta1=-62, theta2=20, ec=INK, lw=0.9,
+                     ls=(0, (4, 3)), zorder=2))
+
+    def tag(ty, n, t, px, py, elbow):
+        ax.text(146, ty, t, ha="left", va="center", fontsize=8.6, color=INK, zorder=8)
+        ax.add_patch(Circle((140, ty), 3.4, fc=INK, ec="none", zorder=8))
+        ax.text(140, ty, n, ha="center", va="center", fontsize=7.4, color="white", zorder=9)
+        L(ax, [136.6, elbow, elbow, px], [ty, ty, py, py], lw=0.6, c=GREY, z=1)
+
+    tag(80, "1", "Reaction force routes into the chair,|and tips it about the casters".replace("|", chr(10)), 122, 36, 133)
+    tag(52, "2", "Working envelope: ground level|to hedge height, from a fixed seat".replace("|", chr(10)), 112, 86, 127)
+    tag(24, "3", "Hands occupied: the user cannot|propel and work at the same time".replace("|", chr(10)), 52, 24, 130)
+    ax.text(77, 3.0, "Manual wheelchair user operating a handheld powered yard tool "
+            "on unimproved ground", ha="center", va="center", fontsize=8.0)
+    fig.savefig(f"{OUT}/fig1_problem.png", dpi=300, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+def fig_task():
+    fig, ax = plt.subplots(figsize=(7.8, 3.0))
+    ax.set_xlim(0, 118); ax.set_ylim(0, 44); ax.set_aspect("equal"); ax.axis("off")
+    TW, TH = 17.0, 6.2
+
+    def task(x, y, t, hard=False, w=TW):
+        R(ax, x - w / 2, y - TH / 2, w, TH, lw=1.5 if hard else 1.0, ec=RED if hard else INK)
+        ax.text(x, y, t, ha="center", va="center", fontsize=6.3, zorder=4, linespacing=1.3)
+
+    def dec(x, y, t):
+        ax.add_patch(Polygon([(x - 10, y), (x, y + 5.0), (x + 10, y), (x, y - 5.0)],
+                     closed=True, fc="white", ec=INK, lw=1.0, zorder=3))
+        ax.text(x, y, t, ha="center", va="center", fontsize=6.1, zorder=4, linespacing=1.3)
+
+    def oval(x, y, t):
+        ax.add_patch(Ellipse((x, y), 12, 6, fc="white", ec=INK, lw=1.0, zorder=3))
+        ax.text(x, y, t, ha="center", va="center", fontsize=6.3, zorder=4)
+
+    NL = chr(10)
+    R1, R2 = 34.0, 13.0
+    oval(8, R1, "Start"); task(29, R1, "Propel over" + NL + "turf to the area", hard=True)
+    dec(53, R1, "Ground" + NL + "firm?"); task(78, R1, "Set brakes and" + NL + "stabilize")
+    task(102, R1, "Deploy tool" + NL + "from stow", hard=True)
+    task(14, R2, "Position tool" + NL + "at work height")
+    task(38, R2, "Operate against" + NL + "reaction force", hard=True)
+    dec(62, R2, "Area" + NL + "done?"); task(86, R2, "Stow tool," + NL + "free the hands")
+    oval(107, R2, "End")
+    for a_, b_ in ((14.2, 20.2), (37.6, 42.8), (63.2, 69.4), (86.6, 93.4)):
+        arw(ax, a_, R1, b_, R1, lw=0.9)
+    ax.text(66.5, R1 + 2.6, "Yes", fontsize=6.1, ha="center")
+    L(ax, [53, 53], [R1 - 5.0, 25.0], lw=0.8); L(ax, [53, 29], [25.0, 25.0], lw=0.8)
+    arw(ax, 29, 25.0, 29, R1 - TH / 2, lw=0.9)
+    ax.text(49.5, 27.0, "No", fontsize=6.1, ha="center")
+    L(ax, [102, 102], [R1 - TH / 2, 24.0], lw=0.8); L(ax, [102, 14], [24.0, 24.0], lw=0.8)
+    arw(ax, 14, 24.0, 14, R2 + TH / 2, lw=0.9)
+    for a_, b_ in ((22.6, 29.2), (46.6, 51.8), (72.2, 77.2), (94.6, 100.8)):
+        arw(ax, a_, R2, b_, R2, lw=0.9)
+    ax.text(75.0, R2 + 2.6, "Yes", fontsize=6.1, ha="center")
+    L(ax, [62, 62], [R2 - 5.0, 4.0], lw=0.8); L(ax, [62, 38], [4.0, 4.0], lw=0.8)
+    arw(ax, 38, 4.0, 38, R2 - TH / 2, lw=0.9)
+    ax.text(58.5, 6.2, "No", fontsize=6.1, ha="center")
+    ax.text(117, 41, "red = difficult step", ha="right", fontsize=6.6, color=RED)
+    fig.savefig(f"{OUT}/fig2_task.png", dpi=300, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     fig_kano(); fig_flow(); fig_c1(); fig_c2(); fig_c3()
     fig_screen(); fig_gantt(); fig_interlock()
     fig_sota(); fig_stability(); fig_retire()
+    fig_problem(); fig_task()
     print("all figures built")

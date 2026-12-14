@@ -34,7 +34,7 @@ def slide(title, kicker=None):
         kb.text_frame.word_wrap = True
         kp = kb.text_frame.paragraphs[0]
         kr = kp.add_run(); kr.text = kicker
-        kr.font.size = Pt(15); kr.font.italic = True; kr.font.color.rgb = GREY; kr.font.name = FONT
+        kr.font.size = Pt(15); kr.font.italic = False; kr.font.color.rgb = INK; kr.font.name = FONT
         kp.alignment = PP_ALIGN.LEFT
     return s
 
@@ -51,7 +51,7 @@ def body(s, items, top=2.15, size=18, width=11.7, left=0.8):
         p.space_after = Pt(11 if lvl == 0 else 6)
         p.alignment = PP_ALIGN.LEFT
         fs = Pt(size if lvl == 0 else size - 2.5)
-        col = INK if lvl == 0 else GREY
+        col = INK
         numbered = txt.lstrip("*")[:2].rstrip().endswith(".") and txt.lstrip("*")[:1].isdigit()
         m = p.add_run(); m.text = ("" if numbered else ("\u2022  " if lvl == 0 else "\u2013  "))
         m.font.size = fs; m.font.name = FONT; m.font.color.rgb = col
@@ -76,7 +76,7 @@ def cap(s, t, left, top, width, align=PP_ALIGN.CENTER):
     tb = s.shapes.add_textbox(Inches(left), Inches(top), Inches(width), Inches(0.5))
     p = tb.text_frame.paragraphs[0]
     r = p.add_run(); r.text = t
-    r.font.size = Pt(12); r.font.italic = True; r.font.color.rgb = GREY; r.font.name = FONT
+    r.font.size = Pt(12); r.font.italic = False; r.font.color.rgb = INK; r.font.name = FONT
     p.alignment = align
 
 
@@ -159,7 +159,7 @@ body(s, ["Manual chair users, full upper-limb function",
          (1, "Hands are the drivetrain, not just the end effector"),
          (1, "Trunk control and sensation vary; pressure risk is real"),
          (1, "The chair is the user's own and cannot be compromised")], top=2.05, size=17)
-pic(s, F("fig2_task.png"), 2.9, 4.45, 7.4)
+pic(s, F("fig2_task.png"), 3.3, 4.8, 6.7)
 note(s, "I scoped deliberately to users with full upper-limb function, because it keeps the "
         "problem to the chair-tool interaction rather than adding a grasp problem on top. "
         "The important special consideration is the second one: in a manual chair the arms "
@@ -187,7 +187,7 @@ body(s, ["Raised beds: 2.5–3 ft high, 18 in max reach to center",
 body(s, ["**The gap:** every existing solution is passive and manual.",
          "Nothing addresses a **powered** tool, its reaction, or chair stability."],
      top=3.95, size=17)
-pic(s, F("fig11_sota.png"), 3.3, 4.6, 6.6)
+pic(s, F("fig11_sota.png"), 3.7, 5.0, 5.9)
 note(s, "The accessible-gardening literature is consistent and it is all about modifying "
         "the environment: raise the bed, shorten the reach, lengthen the handle. "
         "That is a real and useful body of practice, and it is also the benchmark I have to "
@@ -221,12 +221,12 @@ note(s, "Both halves of my problem are well covered, separately. There is extens
 s = slide("PDS highlights", "The entries that are unusual for this product")
 body(s, ["Stability stated as a **delta**, not an absolute",
          (1, "Deployed tipping angle ≥ unmodified chair, per ISO 7176-1"),
-         (1, "The standard gives a method, not a threshold — so the chair is the threshold"),
+         (1, "The standard gives a method, not a threshold, so the chair is the threshold"),
          "Regulatory path set by **labeling**, not by hardware",
          (1, "Consumer accessory (CPSC) or 21 CFR 890.5050, Class I"),
          "Transition time ≤ 2 s, one-handed, no-look",
          "Fits and removes **without a transfer**"], top=2.0, size=16)
-pic(s, F("fig12_stability.png"), 1.8, 4.4, 9.6)
+pic(s, F("fig12_stability.png"), 2.7, 4.95, 8.0)
 note(s, "Four entries worth calling out. "
         "First, I could not write an absolute stability number, because ISO 7176-1 is a test "
         "method and does not set a pass mark. So the requirement is self-referential: "
@@ -239,7 +239,7 @@ note(s, "Four entries worth calling out. "
         "will not be used.")
 
 # ------------------------------------------------------------- 9 the interlock
-s = slide("Propel or operate — never both")
+s = slide("Propel or operate, never both")
 pic(s, F("fig10_interlock.png"), 0.9, 2.1, 11.5)
 note(s, "I was asked whether the user should be able to move the chair while running the "
         "tool. My answer is no, and I want to be precise about why, because the easy answer "
@@ -268,7 +268,7 @@ note(s, "Functional decomposition first: react the tool load, position the tool 
 
 # --------------------------------------------------------------- 11-13 concepts
 for fn, title, kick, bullets, nt in [
- ("fig5_concept1.png", "Concept 1 — Counterbalanced boom on the chair",
+ ("fig5_concept1.png", "Concept 1: Counterbalanced boom on the chair",
   "Direction A: carry it on the chair",
   ["Parallelogram boom, gas-spring counterbalance",
    "6061-T6 tube, machined axle-plate clamp",
@@ -280,7 +280,7 @@ for fn, title, kick, bullets, nt in [
   "The important move is the outrigger: it deploys with the boom, so the thing that adds "
   "the reaction load also widens the base that resists it. This is the only concept that "
   "makes the chair more stable than it was."),
- ("fig6_concept2.png", "Concept 2 — Ground-bearing monopod rest",
+ ("fig6_concept2.png", "Concept 2: Ground-bearing monopod rest",
   "Direction B: route the force to the ground",
   ["Telescoping pole, ball joint at the top",
    "Aluminum tube, molded foot, stainless joint",
@@ -291,7 +291,7 @@ for fn, title, kick, bullets, nt in [
   "ever made and costs the least to build. "
   "The weakness is in the name: it is ground-bearing, and my service environment is "
   "unimproved ground. A foot on soft soil or a slope is the whole concept's load path."),
- ("fig7_concept3.png", "Concept 3 — Body-braced yoke",
+ ("fig7_concept3.png", "Concept 3: Body-braced yoke",
   "Direction C: reduce the force the arms see",
   ["Molded chest plate strapped to the backrest",
    "Gimbal routes reaction into the trunk",
@@ -324,7 +324,7 @@ note(s, "One rating set, ten criteria, scored one to five against a datum of lon
 # ------------------------------------------------------------- 15 the decision
 s = slide("Why Concept 1", "Not all weaknesses are the same kind of weakness")
 body(s, ["Concept 1 loses on **mounting, stowage, cost**",
-         (1, "All three are solved art — see the patent clusters"),
+         (1, "All three are solved art; see the patent clusters"),
          "Concept 2 loses on **the foot, on soft sloping ground**",
          (1, "That is its load path. It does not retire."),
          "Remove the retireable criteria: **4.50 vs 3.94**",
@@ -364,7 +364,7 @@ body(s, ["**Top risk:** clamp interface across chair geometries",
          "**Open:** stability gain is modeled, not measured",
          "**Limitation:** one clinical contact, pediatric unit",
          (1, "Transfers on durability and safety, not on this population"),
-         "**Reverse the cost weighting and Concept 2 wins** — the ranking is "
+         "**Reverse the cost weighting and Concept 2 wins.** The ranking is "
          "one interview deep"], top=2.1, size=17, width=7.2)
 pic(s, F("fig5_concept1.png"), 8.1, 2.4, 4.4)
 cap(s, "Selected concept", 8.1, 5.5, 4.4)

@@ -10,7 +10,7 @@ doc = newdoc(margin=0.9, size=11.0)
 doc.styles['Normal'].paragraph_format.space_after = Pt(7)
 P, H, TABLE, FIG = mk(doc)
 C = WD_ALIGN_PARAGRAPH.CENTER
-EM = "—"
+EM = ":"
 
 # (number, title, seconds, [ (paragraph, cuttable), ... ])
 S = [
@@ -205,7 +205,7 @@ S = [
 ]
 
 t = doc.add_paragraph(); t.alignment = C
-r = t.add_run("Preliminary Design Review " + EM + " Spoken Script")
+r = t.add_run("Preliminary Design Review" + EM + " Spoken Script")
 r.bold = True; r.font.size = Pt(15)
 P("Reaction-Managed Yard Tool Interface  |  Vance Van Volkenburgh", size=10.5,
   align=C, after=3)
@@ -224,7 +224,7 @@ P(f"Target {tot // 60}:{tot % 60:02d} at a measured pace. Paragraphs marked "
   size=10, align=C, after=12, justify=False)
 
 for n, title, sec, paras in S:
-    h = H(f"Slide {n} " + EM + f"  {title}", 12, before=12)
+    h = H(f"Slide {n}" + EM + f"  {title}", 12, before=12)
     run = h.add_run(f"     {sec // 60}:{sec % 60:02d}")
     run.font.size = Pt(10); run.italic = True
     run.font.color.rgb = RGBColor(0x8A, 0x8A, 0x8A)

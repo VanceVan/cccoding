@@ -220,9 +220,12 @@ def fig_c2():
     arw(ax, 53, 21, 59, 27, lw=1.1, c=RED)
     arw(ax, 44.3, 16, 44.3, 10.6, lw=1.2)
     _call(ax, 66, 46, 44.6, 27.8, "Ball joint at the top; the tool\nswings, the pole takes the load")
-    _call(ax, 66, 33, 44.3, 13, "Telescoping pole carries weight\nand reaction to the ground")
+    _call(ax, 66, 16, 44.3, 11.5, "Telescoping pole carries weight\nand reaction to the ground")
     _call(ax, 66, 2, 44, 8.5, "Wide foot: the weak point on\nsoft or sloping ground")
-    _call(ax, -4, 44, 34, 23.5, "Lanyard only;\nnothing attaches\nto the chair", ha="left")
+    # concept-level note: no leader, because any route to the lanyard would
+    # cross either the chair (from the left) or the pole (from the right)
+    ax.text(-5, 46, "Lanyard only:\nnothing attaches\nto the chair", fontsize=6.0,
+            ha="left", va="center", zorder=8, linespacing=1.5)
     fig.savefig(f"{OUT}/fig6_concept2.png", dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 

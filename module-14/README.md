@@ -153,7 +153,25 @@ python3.13 script.py  # the spoken script
 soffice --headless --convert-to pdf Module_14_PDR_Yard_Tool_Interface.pptx
 ```
 
-## Still outstanding for the packet
-The **Product Design Specification** itself (separate PDF on the supplied
-template) is not built. The deck covers its highlights; the full 27-field
-document is the remaining deliverable.
+## Product Design Specification — built
+`Module_14_Product_Design_Specification.docx` / `.pdf` — 10 pages, built by
+`pds.py`, which **fills the supplied template in place** rather than recreating
+it, so the JHU styling, headings and footer are the course's own. All **27
+fields** populated; 8 tables.
+
+Conventions used:
+- Numeric targets the author set as design assumptions are marked **[A]**.
+  Everything unmarked is sourced or derived from an earlier module.
+- The market size is given as a **funnel** with the sourced rows separated from
+  the assumed ones, so a reader can substitute better numbers without
+  re-deriving the result.
+- The stability requirement is written as a **delta** (deployed ≥ bare
+  chair) because ISO 7176-1 supplies a test method and no pass threshold.
+
+Material pulled forward from earlier modules: functional decomposition
+(basic functions), the CPM schedule (deadlines and critical path), the Pugh
+screening (why the ground-bearing load path was rejected, cited in the service
+environment), the patent clusters (intellectual property and the FTO action),
+the Module 13 regulatory work (CPSC vs 21 CFR 890.5050, with the Class I
+medical path chosen and the reason stated), and Dieter ch. 18 strict liability
+for the product-liability field.

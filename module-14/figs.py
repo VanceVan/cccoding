@@ -187,15 +187,16 @@ def fig_c1():
     # tool
     L(ax, [43, 50], [23.5, 17], lw=1.7, z=6)
     ax.add_patch(Circle((51, 15.8), 3.2, fc=FILL, ec=INK, lw=1.1, zorder=7))
-    L(ax, [hand[0], 40], [hand[1], 24], lw=1.1, z=5)
+    L(ax, [hand[0], 34], [hand[1], 28.2], lw=1.1, z=5)
     # outrigger
     L(ax, [12, 1], [23, 9.5], lw=1.8, z=5)
     L(ax, [-2.5, 4.5], [8.6, 8.6], lw=2.0, z=5)
     arw(ax, 51, 15.8, 58, 22, lw=1.1, c=RED)
     _call(ax, 66, 46, 30, 28.5, "Parallelogram boom with a gas-spring\ncounterbalance: the arms only guide")
     _call(ax, 66, 32, 51, 15.8, "Tool at the boom end; reaction reacts\ninto the frame, not the arms")
-    _call(ax, -4, 40, 14.5, 24, "Axle-plate\nclamp", ha="left")
-    _call(ax, 66, 2, 1.5, 9.0, "Outrigger deploys with the boom\nand widens the rearward base")
+    _call(ax, -5, 24, 12.3, 24, "Axle-plate\nclamp", ha="left")
+    _call(ax, 4, -5, 1.0, 8.2, "Outrigger deploys with the boom\nand widens the rearward base",
+          ha="left")
     fig.savefig(f"{OUT}/fig5_concept1.png", dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 

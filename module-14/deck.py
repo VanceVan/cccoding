@@ -379,5 +379,68 @@ note(s, "Three honest caveats. "
         "first thing I would add. "
         "Thank you. I am happy to take questions.")
 
+# ------------------------------------------------------------- 18 references
+def refblock(sl, left, top, width, groups, size=10.5):
+    tb = sl.shapes.add_textbox(Inches(left), Inches(top), Inches(width),
+                               Inches(7.5 - top - 0.4))
+    tf = tb.text_frame; tf.word_wrap = True
+    first = True
+    for head, items in groups:
+        p = tf.paragraphs[0] if first else tf.add_paragraph()
+        first = False
+        p.space_before = Pt(0 if p is tf.paragraphs[0] else 9)
+        p.space_after = Pt(3)
+        hr = p.add_run(); hr.text = head
+        hr.font.size = Pt(size + 0.5); hr.font.bold = True
+        hr.font.name = FONT; hr.font.color.rgb = NAVY
+        for it in items:
+            q = tf.add_paragraph()
+            q.space_after = Pt(2)
+            q.level = 1
+            r = q.add_run(); r.text = it
+            r.font.size = Pt(size); r.font.name = FONT; r.font.color.rgb = INK
+    return tb
+
+
+s = slide("References")
+refblock(s, 0.8, 1.95, 6.0, [
+    ("Textbook", [
+        "Dieter, G. E. and Schmidt, L. C. Engineering Design, 5th ed. "
+        "McGraw-Hill, 2013. Chs. 3, 6, 7."]),
+    ("Standards", [
+        "ISO 7176-1:2014, Wheelchairs – Part 1: Determination of static stability",
+        "ISO 7176-2, Wheelchairs – Part 2: Determination of dynamic stability",
+        "ISO 14971, Medical devices – Application of risk management",
+        "IEC 62841-1:2014, Electric motor-operated hand-held tools – Safety",
+        "IEC 61058-2-6, Switches for electric motor-operated hand-held tools"]),
+    ("Regulations", [
+        "21 CFR 890.5050, Daily activity assist device (Class I)",
+        "21 CFR 801, Labeling;  21 CFR 803, Medical device reporting",
+        "Consumer Product Safety Act (alternative consumer pathway)"]),
+])
+refblock(s, 7.0, 1.95, 5.5, [
+    ("Patents reviewed", [
+        "US 4913393  Mounting for attachments to a wheelchair",
+        "US 6390426  Device for mounting an accessory to a wheelchair",
+        "US 11865054  Wheelchair mount apparatus",
+        "US 4871154  Work holding device for handicapped persons",
+        "US 4969625  Torque reaction tool support apparatus",
+        "US 10932552  Reactionary tool holder device"]),
+    ("Literature and data", [
+        "Biddiss, E. and Chau, T. Upper limb prosthesis use and abandonment. "
+        "Prosthetics and Orthotics International 31(3):236–257, 2007.",
+        "National Health Interview Survey on Disability – manual wheelchair "
+        "prevalence"]),
+    ("Benchmarking", [
+        "Oregon State University Extension, EM 9403, Gardens are for Everyone",
+        "Ohio State AgrAbility and UC Davis Enabling Gardens – accessible bed "
+        "dimensions and reach"]),
+    ("Clinical input", [
+        "Site visit and care-provider interview, Kennedy Krieger Institute, "
+        "Baltimore, November 2026"]),
+])
+note(s, "Backup slide. Not presented; it is here so the sources are on the record "
+        "and available in Q and A.")
+
 prs.save(f"{D}/Vvanvolkenburgh_Preliminary_Design_Review.pptx")
 print(f"deck saved: {len(prs.slides.__iter__.__self__._sldIdLst)} slides")

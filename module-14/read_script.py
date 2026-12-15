@@ -151,7 +151,9 @@ for b in ["Slides 14 and 15 are the argument. If you are running long, take the 
           "every required PDR section covered.",
           "Three minutes of Q&A follow. The two questions to expect: why not a powered "
           "chair, and why the outrigger does not just become a trip hazard.",
-          "If you lose your place, the slide number in the margin matches the deck."]:
+          "If you lose your place, the slide number in the margin matches the deck.",
+          "Slide 18 is a references backup. It is not presented and has no script; "
+          "leave it up during Q and A."]:
     p = para("•  " + b, size=12.5, after=8, indent=0.25)
     p.paragraph_format.first_line_indent = Inches(-0.18)
 
